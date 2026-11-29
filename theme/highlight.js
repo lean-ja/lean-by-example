@@ -1118,7 +1118,7 @@ var hljs=function(){"use strict";function e(n){Object.freeze(n)
         'syntax macro_rules macro deriving opaque ' +
         'fun elab ' +
         '#check #check_failure #eval #reduce #print ' +
-        '#guard #guard_msgs #synth ' +
+        '#guard #guard_msgs #synth #html ' +
         'section namespace end infix infixl infixr postfix prefix notation abbrev ' +
         'declare_syntax_cat grind_pattern recall ',
       built_in:
