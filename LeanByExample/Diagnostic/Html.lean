@@ -1,16 +1,14 @@
 /- # \#html
 
-`#html` コマンドは、その名の通り html をインフォビューに表示させるコマンドです。[ProofWidgets4](https://github.com/leanprover-community/ProofWidgets4) というライブラリで定義されています。
-
-[JSX](https://ja.react.dev/learn/writing-markup-with-jsx) によく似た構文を使うことができます。
+`#html` コマンドは、その名の通り html をインフォビューに表示させるコマンドです。Lean のコアと、[ProofWidgets4](https://github.com/leanprover-community/ProofWidgets4) というライブラリの両方で用意されています。どちらでも [JSX](https://ja.react.dev/learn/writing-markup-with-jsx) によく似た構文を使うことができます。
 -/
-import ProofWidgets
+import Lean
 
--- `jsx%{...}` で JSX ライクな構文が使える
-#html jsx%{<p>"ここに HTML を書きます"</p>}
+-- `html%{...}` で JSX ライクな構文が使える
+#html html%{<p>"ここに HTML を書きます"</p>}
 
 -- いろんなHTMLタグを書くことができる
-#html jsx%{
+#html html%{
   <div>
     <h3>"見出し"</h3>
     <p>
@@ -22,14 +20,15 @@ import ProofWidgets
 }
 
 -- 画像も表示できる
-#html jsx%{
+#html html%{
   <img src={"https://upload.wikimedia.org/wikipedia/commons/6/6a/Julia-set_N_z3-1.png"}
     alt="julia set"/>
 }
 
-/- ## コンポーネント紹介
+/- ## ProofWidgets 版について
 
-HTMLタグを使用できるだけでなく、様々なコンポーネントが定義されています。-/
+ProofWidgets 版では、JSX 構文を用意するのに `html%` ではなく `jsx%` という構文を使用します。
+また HTMLタグを使用できるだけでなく、様々なコンポーネントが定義されています。-/
 
 /- ### MarkdownDisplay
 
