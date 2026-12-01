@@ -73,7 +73,7 @@ recall cantor_surjective (f : X → Set X) : ¬ Surjective f := by
     -- そこで `f t = T` となる `t : X` を取る
     obtain ⟨t, ht⟩ := surjf T
 
-    -- ここで t ∈ T かどうかを考えると矛盾が導かれる
+    -- ここで t ∈ T かどうかを考えると不動点が見つかる
     have : t ∈ T ↔ δ (t ∈ T) := calc
       _ ↔ δ (t ∈ f t) := by rfl
       _ ↔ δ (t ∈ T) := by rw [ht]
@@ -81,6 +81,7 @@ recall cantor_surjective (f : X → Set X) : ¬ Surjective f := by
     exists t ∈ T
     grind only
 
+  -- δ に Not を代入すると矛盾が導かれる
   have : ∃ P, P ↔ ¬ P := by
     replace hfp := hfp (δ := Not)
     grind only
