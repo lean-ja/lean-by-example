@@ -2,7 +2,7 @@ import ProofWidgets
 
 open Lean ProofWidgets Recharts
 
-/-- 与えられた関数 `fn` の `[0, 1]` 区間上での値のグラフ -/
+/-- 与えられた関数 `fn` の `[0, 1)` 区間上での値のグラフ -/
 def Plot (fn : Float → Float) (steps := 100) : ProofWidgets.Html :=
   -- `[0, 1)` 区間を `steps` 個に分割する
   let grids := Array.range steps
