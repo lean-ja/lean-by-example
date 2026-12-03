@@ -22,7 +22,7 @@ structure RenderConfig where
   /-- ノードのラベルの色(RGB) -/
   textColor : (Float × Float × Float) := (0.0, 0.0, 0.0)
   /-- エッジの色(RGB) -/
-  edgeColor : (Float × Float × Float) := (50.0, 50.0, 50.0)
+  edgeColor : (Float × Float × Float) := (50.0 / 255.0, 50.0 / 255.0, 50.0 / 255.0)
   /-- エッジの太さ(ピクセル) -/
   edgeWidth : Nat := 2
   /-- ノード間の水平・垂直間隔の基準値 -/
