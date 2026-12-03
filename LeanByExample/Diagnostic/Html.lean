@@ -37,9 +37,11 @@ ProofWidgets 版では、JSX 構文を用意するのに `html%` ではなく `j
 {{#include ./Html/MarkdownDisplay.md}}
 -/
 
-/- ### GraphDisplay
+/- <a id="graphdisplay"></a>
 
-`<GraphDisplay />` コンポーネントを使用すると、有向グラフを表示させることができます。
+### ForceGraphDisplay
+
+`<ForceGraphDisplay />` コンポーネントを使用すると、有向グラフを表示させることができます。
 
 {{#include ./Html/GraphDisplay.md}}
 -/
