@@ -6,10 +6,10 @@ open ProofWidgets Jsx
 #html jsx%{<MarkdownDisplay contents={"
   ## Riemann zeta function
 
-  The Riemann zeta function is defined as
+  The Riemann zeta function is given by
   $$
   \\zeta(s) = \\sum_{n=1}^∞ \\frac{1}{n^s}
   $$
 
-  for $\\mathrm{Re} (s) > 0$.
+  for $\\mathrm{Re} (s) > 1$.
 "}/>}
