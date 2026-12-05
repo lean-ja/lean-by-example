@@ -2,7 +2,7 @@
 
 `dsimp` は、**定義的に等しい(definitionally equal)** 変形だけを行うという制約付きの [`simp`](./Simp.md) で、一言でいえば「名前を定義に展開する」タクティクです。
 
-`dsimp [e₁, e₂, ..., eᵢ]` という構文でゴールに登場する名前 `e₁, ..., eᵢ` を定義に展開します。-/
+`dsimp [e₁, e₂, ..., eᵢ]` という構文でターゲットに登場する名前 `e₁, ..., eᵢ` を定義に展開します。-/
 import Lean --#
 
 section
@@ -18,7 +18,7 @@ section
     -- `<`という記号、およびその実装である`Nat.mylt`を展開する
     dsimp [(· < ·), Nat.mylt]
 
-    -- ゴールが展開されて変形された
+    -- ターゲットが展開されて変形された
     guard_target =ₛ 2 ≤ 2
 
     omega
@@ -149,7 +149,7 @@ example : True ∨ (s ∩ u = u ∩ s) := by
   -- dsimp はラムダ式に対する簡約ができる
   dsimp [(· ∩ ·)]
 
-  -- ゴールが展開される
+  -- ターゲットが展開される
   guard_target =ₛ True ∨ (s.inter u = u.inter s)
 
   left; trivial
