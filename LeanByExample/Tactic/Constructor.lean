@@ -2,7 +2,7 @@
 
 `constructor` はゴールを分割するためのタクティクです。
 
-たとえばターゲットが `P ∧ Q` であるとき、`constructor` を実行すると、ゴールが `P` と `Q` をそれぞれターゲットとする２つのサブゴールに分割されます。-/
+たとえばゴールが `... ⊢ P ∧ Q` であるとき、`constructor` を実行すると、ゴールが２つのサブゴール `... ⊢ P` と `... ⊢ Q` とに分割されます。-/
 variable (P Q : Prop)
 
 example (hP: P) (hQ: Q) : P ∧ Q := by
@@ -19,7 +19,7 @@ example (hP: P) (hQ: Q) : P ∧ Q := by
     show Q
     exact hQ
 
-/- またターゲットが同値 `P ↔ Q` であるとき、`constructor` を実行するとゴールが `P → Q` と `Q → P` をそれぞれターゲットとする２つのサブゴールに分割されます。-/
+/- またゴールが同値関係 `... ⊢ P ↔ Q` であるとき、`constructor` を実行するとゴールが２つのサブゴール `... ⊢ P` と `... ⊢ Q` に分割されます。-/
 
 example (x : Nat) : x = 0 ↔ x + 1 = 1 := by
   constructor
@@ -56,6 +56,7 @@ example (h : P ↔ Q) (hP : P) : Q := by
 #check (Iff.mpr : (P ↔ Q) → Q → P)
 
 /- ## 舞台裏
+
 `constructor` は一般に、論理積や同値に限らずターゲットになっている構造体を分解することができます。
 -/
 
