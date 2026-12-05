@@ -1,7 +1,7 @@
 import Qq
 import Batteries
 
-/-- True というゴールを閉じる機能だけを持つタクティク -/
+/-- ターゲットが True のゴールを閉じる機能だけを持つタクティク -/
 syntax (name := myTrivial) "my_trivial" : tactic
 
 open Lean Elab Tactic Qq
@@ -14,7 +14,7 @@ def evalMyTrivial : Tactic := fun _stx => do
     -- ゴールが `True.intro` で閉じられるか試す
     goal.assignIfDefEq q(True.intro)
   catch _error =>
-    -- 失敗した場合はゴールの型を取得してエラーメッセージを表示する
+    -- 失敗した場合はゴールのターゲットを取得してエラーメッセージを表示する
     let goalType ← goal.getType
     throwError "my_trivialタクティクが失敗しました。ゴールの型は`{goalType}`であって`True`ではありません。"
 
