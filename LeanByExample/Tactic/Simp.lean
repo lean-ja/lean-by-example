@@ -93,13 +93,13 @@ example : (zero + zero) + 1 = one := by
 
 /- ### at 構文
 
-`simp` は [at 構文](#{root}/Syntax/AtLocation.md) を受け入れます。`simp` は何も指定しなければゴールを単純化しますが、ローカルコンテキストにある `h : P` を単純化させたければ `simp at h` と指定することで可能です。ゴールと `h` の両方を単純化したいときは `simp at h ⊢` とします。-/
+`simp` は [at 構文](#{root}/Syntax/AtLocation.md) を受け入れます。`simp` は何も指定しなければターゲットを単純化しますが、ローカルコンテキストにある `h : P` を単純化させたければ `simp at h` と指定することで可能です。ターゲットと `h` の両方を単純化したいときは `simp at h ⊢` とします。-/
 
 example {n m : Nat} (h : n + 0 + 0 = m) : n = m + (0 * n) := by
   simp only [Nat.add_zero, Nat.zero_mul] at h ⊢
   assumption
 
-/- ローカルコンテキストとゴールをまとめて全部単純化したい場合は `simp at *` とします。 -/
+/- ローカルコンテキストとターゲットをまとめて全部単純化したい場合は `simp at *` とします。 -/
 
 /- ## 等式・同値性以外の補題を扱う
 
@@ -241,7 +241,7 @@ example (P : Prop) : (True → P) ∨ (P → P) := by
   simp?
 
 /- ### simp_all
-[`simp_all`](./SimpAll.md) はローカルコンテキストとゴールをこれ以上単純化できなくなるまですべて単純化します。-/
+[`simp_all`](./SimpAll.md) はローカルコンテキストとターゲットをこれ以上単純化できなくなるまですべて単純化します。-/
 
 example {P Q : Prop} (hP : P) (hQ : Q) : P ∧ (Q ∧ (P → Q)) := by
   -- simp at * は失敗する

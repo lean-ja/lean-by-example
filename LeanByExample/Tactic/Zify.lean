@@ -5,7 +5,7 @@
 import Mathlib.Tactic
 
 example (x : Nat) (h : x ≥ 5) : 15 ≤ 3 * x := by
-  -- 仮定とゴールを整数の不等式に変換する
+  -- 仮定とターゲットを整数の不等式に変換する
   zify at h ⊢
 
   -- 整数についての命題に変換した

@@ -2,10 +2,10 @@
 
 `suffices` は、数学でよくある「～を示せば十分である」という推論を行うタクティクです。
 
-ゴールが `⊢ P` であるときに `suffices h : Q from` を実行すると、以下が実行されます。
+ターゲットが `P` であるときに `suffices h : Q from` を実行すると、以下が実行されます。
 
 * `suffices h : Q from` のブロック内で、仮定に `h : Q` が追加される。
-* `suffices h : Q from` 以降で、ゴールが `⊢ Q` に書き換えられる。
+* `suffices h : Q from` 以降で、ターゲットが `Q` に書き換えられる。
 
 [`apply`](./Apply.md) タクティクと似ていますが、`apply` と違って「十分条件になっていること」の証明が明らかでないときにも使うことができます。-/
 
@@ -21,7 +21,7 @@ example (P : Prop) : ¬ ¬ (P ∨ ¬ P) := by
     have : P ∨ ¬ P := by simp_all
     contradiction
 
-  -- 無事ゴールを `¬ P` に帰着させることができた。
+  -- 無事ターゲットを `¬ P` に帰着させることができた。
   -- 以下 `¬ P` を示す。
   guard_target =ₛ ¬ P
 

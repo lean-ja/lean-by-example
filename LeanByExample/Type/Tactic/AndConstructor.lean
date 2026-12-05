@@ -1,11 +1,11 @@
 import Qq
 
-/-- ゴールが`P ∧ Q`という形をしていたら、分解してそれぞれ別ゴールにする -/
+/-- ターゲットが `P ∧ Q` という形をしていたら、分解してそれぞれ別ゴールにする -/
 syntax (name := andConstructor) "and_constructor" : tactic
 
 open Lean Elab Tactic Qq Meta
 
-/-- ゴールが `P ∧ Q` の形をしているかチェックして、
+/-- ターゲットが `P ∧ Q` の形をしているかチェックして、
 `P ∧ Q` の形をしていたら `P` と `Q` をそれぞれ返す -/
 def extracetAndGoals : TacticM (Q(Prop) × Q(Prop)) := do
   have tgt : Q(Prop) := ← getMainTarget -- 右辺でQqを使用していないのでhaveを使う
@@ -23,7 +23,7 @@ def evalAndConstructor : Tactic := fun _stx => withMainContext do
   have left : Q($p) := ← mkFreshExprSyntheticOpaqueMVar p (tag := `left)
   have right : Q($q) := ← mkFreshExprSyntheticOpaqueMVar q (tag := `right)
 
-  -- ゴールを`?_ ∧ ?_`の形にはめる
+  -- ターゲットを `?_ ∧ ?_`の形にはめる
   goal.assign q(And.intro $left $right)
 
   -- アクティブなゴールのリストは自動的には更新されないので、

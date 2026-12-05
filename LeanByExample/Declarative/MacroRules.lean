@@ -57,7 +57,7 @@ macro_rules
   | `(tactic| my_trivial) => `(tactic| rfl)
 
 -- 後から追加されたルールが先に適用されるので、Lean はまず `rfl` に展開しようとする。
--- しかし `rfl` はゴールの形が不適切なので失敗する。
+-- しかし `rfl` はターゲットの形が不適切なので失敗する。
 -- その後 `assumption` が試され、それは通る。
 example (P : Prop) (h : P) : P := by
   my_trivial
