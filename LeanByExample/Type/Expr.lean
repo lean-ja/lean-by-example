@@ -182,7 +182,7 @@ elab "show_goal" : tactic => do
   -- 現在のゴールを取得する
   let goal ← getMainGoal
   let goalExpr := Expr.mvar goal
-  -- ゴールの式を表示する
+  -- ゴールのターゲットを式として表示する
   logInfo m!"{goalExpr}: {goal}"
 
 set_option pp.mvars false in
