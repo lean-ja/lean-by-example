@@ -26,7 +26,7 @@ example {P : Nat → Prop} (hbar : P bar) : True ∧ (P foo) := by
 attribute [simp] foo_eq_bar
 
 example {P : Nat → Prop} (hbar : P bar) : True ∧ (P foo) := by
-  -- 元々はゴールを `P foo` に変えていた
+  -- 元々はターゲットを `P foo` に変えていた
   simp
 
   -- ゴールが変わってしまった
