@@ -8,7 +8,7 @@ example {A B : Type} (f g : A → B) (h : ∀ a : A, f a = g a) : f = g := by
   -- `x : A` を取って外延性を使用する
   ext x
 
-  -- ゴールが `f x = g x` に変わる
+  -- ターゲットが `f x = g x` に変わる
   guard_target =ₛ f x = g x
 
   apply h

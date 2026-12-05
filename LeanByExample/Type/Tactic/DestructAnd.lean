@@ -7,7 +7,7 @@ syntax (name := destructAnd) "destruct_and" ident : tactic
 open Lean Elab Tactic Qq Meta
 
 /-- 証明項 `hp : Q` が `A₁ ∧ A₂ ∧ ... ∧ Aₙ` の形の命題の証明であるかチェックして、
-再帰的に分解して現在のゴールと一致する証明が得られるかを確認し、
+再帰的に分解して現在のターゲットと一致する型の証明が得られるかを確認し、
 もし一致すればゴールを閉じて`true`を返す。一致しなければ`false`を返す。 -/
 partial def destructAndExpr (P : Q(Prop)) (hp : Q($P)) : TacticM Bool := withMainContext do
   -- 今証明を構成しようとしている命題を取得

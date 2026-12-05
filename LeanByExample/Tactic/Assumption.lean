@@ -1,6 +1,6 @@
 /- # assumption
 
-`assumption` は、現在のゴール `⊢ P` がローカルコンテキストにあるとき、ゴールを閉じます。-/
+`assumption` は、現在のゴール `... ⊢ P` の証明 `hp : P` が既にローカルコンテキストにあるとき、ゴールを閉じます。-/
 
 variable (P Q : Prop)
 

@@ -8,7 +8,7 @@ import Mathlib.Tactic
 example {a b c d : Nat} (h1 : a ≤ b) (h2 : c ≤ d) : a + c ≤ b + d := by
   rel [h1, h2]
 
-/- 下記で示すように、ゴールが関係式でないときにはエラーになります。-/
+/- 下記で示すように、ターゲットが関係式でないときにはエラーになります。-/
 
 /-- error: rel failed, goal not a relation -/
 #guard_msgs in --#
