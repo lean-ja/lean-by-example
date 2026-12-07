@@ -20,8 +20,9 @@ example [Group G] [Group H] (f : G →* H) (a b : G) :
 ## 補足
 
 `apply?` はあくまで証明を書くときに補助として使うものです。
-[`sorry`](#{root}/Tactic/Sorry.md) と同じように、清書した証明に残してはいけません。
-`sorry` と同じと言いましたが、実際 `apply?` は `sorryAx` を裏で使用します。
+清書するときは、`apply?` を実際に使うタクティクに置き換えましょう。
+
+通常は、ゴールを閉じる証明が見つかれば、その証明が使われます。一方、次の例のように未解決のゴールが残る候補だけを提示する場合、元のゴールは内部で [`sorry`](#{root}/Tactic/Sorry.md) によって埋められます。
 -/
 set_option linter.unusedTactic false in --#
 
