@@ -17,7 +17,7 @@ example {P Q : Prop} (hP : P) (hQ : Q) : P ∧ Q := by
 
 ### constructor の一般化として
 
-`refine` は [`constructor`](./Constructor.md) の代わりに使うこともできます。実際 `refine` は `constructor` よりも柔軟で、`P ∧ Q ∧ R` をターゲットとするゴールは `constructor` よりも簡潔に分割できます。-/
+`refine` は [`constructor`](./Constructor.md) の代わりに使うこともできます。実際 `refine` は `constructor` よりも柔軟で、`… ⊢ P ∧ Q ∧ R` という形のゴールは `constructor` よりも簡潔に分割できます。-/
 
 example {P Q R : Prop} (hP : P) (hQ : Q) (hR : R) : P ∧ Q ∧ R := by
   -- ゴールを３つに分割する
@@ -50,7 +50,7 @@ example {P Q : Prop} (hPQ : P → Q) (hP : P) : Q := by
 
 /- ### 自明なケースを示す
 
-ターゲットが `P ∧ Q` であり、`P` が成り立つことが自明であった場合、いちいち `P` と `Q` をそれぞれターゲットとする２つのサブゴールを作って示すのは面倒に思えます。こうしたとき、`refine` を使うと、`P` のサブゴールを作らずに、`Q` だけをターゲットとして残すことができます。
+`… ⊢ P ∧ Q` という形のゴールで `P` が自明に成り立つ場合、いちいち `… ⊢ P` と `… ⊢ Q` の２つのサブゴールを作って示すのは面倒です。こうしたとき、`refine` を使うと `… ⊢ P` を作らず、`… ⊢ Q` だけを残せます。
 -/
 
 example {P Q : Prop} (hP : P) (hQ : ¬ P ∨ Q) : P ∧ Q := by
