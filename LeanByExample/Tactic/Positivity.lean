@@ -1,5 +1,5 @@
 /- # positivity
-`positivity` は、`0 ≤ x` や `0 < x` や `x ≠ 0` をターゲットとするゴールを閉じるためのタクティクです。
+`positivity` は、`… ⊢ 0 ≤ x`、`… ⊢ 0 < x`、`… ⊢ x ≠ 0` という形のゴールを閉じるためのタクティクです。
 -/
 import Mathlib.Tactic
 
