@@ -11,8 +11,8 @@ import Lean --#
 `Id` 関手はモナドです。`Id` の場合、do 構文は単に手続き型プログラミングを模したものになります。
 -/
 
-/-- `n`以下の素数のリストを `Array Bool` の形で返す。
-`i` 番目が `true` ならば `i` は素数で、`false` ならば合成数。 -/
+/-- 0 から `n` までの各自然数が素数かどうかを表す `Array Bool` を返す。
+添字 `i` の要素が `false` なら `i` は素数ではなく、`true` なら素数である。 -/
 def eratosthenesAux (n : Nat) : Array Bool := Id.run do
   let mut isPrime := Array.replicate (n + 1) true
 
