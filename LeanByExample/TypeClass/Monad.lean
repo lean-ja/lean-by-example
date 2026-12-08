@@ -12,8 +12,7 @@ import Lean --#
 -/
 
 /-- 0 から `n` までの各自然数が素数かどうかを表す `Array Bool` を返す。
-添字 `i` の要素は、`i` が素数なら `true`、素数でなければ `false`。
-たとえば、0 と 1 は合成数ではないが、素数でもないため `false` になる（配列に含まれる場合）。 -/
+添字 `i` の要素が `false` なら `i` は素数ではなく、`true` なら素数である。 -/
 def eratosthenesAux (n : Nat) : Array Bool := Id.run do
   let mut isPrime := Array.replicate (n + 1) true
 
