@@ -21,7 +21,7 @@ example [Group G] [Group H] (f : G →* H) (a b : G) :
 
 `apply?` はあくまで証明を書くときに補助として使うものです。
 [`sorry`](#{root}/Tactic/Sorry.md) と同じように、清書した証明に残してはいけません。
-`sorry` と同じと言いましたが、実際 `apply?` は `sorryAx` を裏で使用します。
+`sorry` と同じと言いましたが、実際 `apply?` はゴールが解決できなかった時に `sorryAx` を裏で使用します。
 -/
 set_option linter.unusedTactic false in --#
 
