@@ -48,7 +48,7 @@ variable (f : α → β) (h : ∀ x y, x ≈ y → f x = f y)
 #check (Quotient.lift f h : Quotient sr → β)
 
 end --#
-/- `Quotient.lift` が持ち上げであると言われるのは、元の `f` と値が同じになるからです。つまり、`f' := Quotient.lift f h` としたとき `f' (Quotient.mk x) = f x` が成り立ちます。 -/
+/- `Quotient.lift` が持ち上げであると言われるのは、元の `f` と値が同じになるからです。つまり、`f' := Quotient.lift f h` としたとき `f' (Quotient.mk sr x) = f x` が成り立ちます。 -/
 section --#
 
 variable {α β : Type} (sr : Setoid α)
