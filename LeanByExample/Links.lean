@@ -23,7 +23,7 @@
 ## 📖 公式ドキュメント
 
 * [Lean Language Reference](https://lean-lang.org/doc/reference/latest/) Lean 言語の公式リファレンス。Verso という Lean 製のツールで執筆されています。
-* [Theorem Proving in Lean 4](https://leanprover.github.io/theorem_proving_in_lean4) Lean 4の定理証明支援系としての側面に焦点を当てた公式チュートリアルテキストです。理論的な記述が多めです。
+* [Theorem Proving in Lean 4](https://leanprover.github.io/theorem_proving_in_lean4) Lean 4の証明支援系としての側面に焦点を当てた公式チュートリアルテキストです。理論的な記述が多めです。
 * [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/) 関数型プログラミング言語としての Lean の入門書。
 * [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/) Lean で数学を形式化する方法を学ぶ教科書。初等整数論をはじめ、位相空間論や測度論も扱われるなど内容が充実しており、多くの演習問題があります。
 
