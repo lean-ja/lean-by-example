@@ -21,7 +21,7 @@ example : Tactic = (Syntax → TacticM Unit) := by rfl
 
 /- ### trivial タクティクの制限版
 
-[`trivial`](#{root}/Tactic/Trivial.md) タクティクの機能を制限し、ターゲットが `True` のゴールを閉じる機能だけを持つタクティクを構成することができます。[^trivial]
+[`trivial`](#{root}/Tactic/Trivial.md) タクティクの機能を制限し、`… ⊢ True` という形のゴールを閉じる機能だけを持つタクティクを構成することができます。[^trivial]
 
 {{#include ./Tactic/Trivial.md}}
 -/
