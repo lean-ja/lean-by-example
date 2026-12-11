@@ -1,23 +1,23 @@
 /- # revert
 
-`revert` は、[`intro`](#{root}/Tactic/Intro.md) の逆の操作をするタクティクです。ゴールが `⊢ P x` であるときに `revert x` を実行すると、ゴールが `∀ x, P` に変わります。
+`revert` は、[`intro`](#{root}/Tactic/Intro.md) の逆の操作をするタクティクです。ターゲットが `P x` であるときに `revert x` を実行すると、`x` がローカルコンテキストから取り除かれ、ターゲットが `∀ x, P x` に変わります。
 -/
 set_option warn.sorry false --#
 
 example (x : Nat) : x = 1 := by
   revert x
 
-  -- ゴールが `∀ x, x = 1` に変わる
+  -- ターゲットが `∀ x, x = 1` に変わる
   guard_target =ₛ ∀ x, x = 1
 
   sorry
 
-/- また、ゴールが `⊢ P` であって仮定 `hq : Q` があるときに `revert hq` を実行すると、ゴールが `⊢ Q → P` に変わります。 -/
+/- また、ターゲットが `P` であって仮定 `hq : Q` があるときに `revert hq` を実行すると、`hq` がローカルコンテキストから取り除かれ、ターゲットが `Q → P` に変わります。 -/
 
 example {P Q : Prop} (hq : Q) (h : Q → P) : P := by
   revert hq
 
-  -- ゴールが `Q → P` に変わる
+  -- ターゲットが `Q → P` に変わる
   guard_target =ₛ Q → P
 
   assumption

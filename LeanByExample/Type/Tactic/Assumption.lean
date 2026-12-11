@@ -6,7 +6,7 @@ open Lean Elab Tactic
 
 @[tactic myAssumption]
 def evalMyAssumption : Tactic := fun _stx => withMainContext do
-  -- 現在のゴールとローカルコンテキストを取得する
+  -- 現在のゴールと、そのローカルコンテキストを取得する
   let goal ← getMainGoal
   let ctx ← getLCtx
 

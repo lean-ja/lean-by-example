@@ -1,5 +1,5 @@
 /- # positivity
-`positivity` は、`0 ≤ x` や `0 < x` や `x ≠ 0` という形のゴールを証明するためのタクティクです。
+`positivity` は、`… ⊢ 0 ≤ x`、`… ⊢ 0 < x`、`… ⊢ x ≠ 0` という形のゴールを閉じるためのタクティクです。
 -/
 import Mathlib.Tactic
 
@@ -23,7 +23,7 @@ example (ha : 1 < a) : 0 < |3 + a| := by
 
   positivity
 
-/- ゴールを構成する式がすべて数値的な下界を持つならば、`positivity` は再帰的に適用されます。-/
+/- ターゲットを構成する式がすべて数値的な下界を持つならば、`positivity` は再帰的に適用されます。-/
 
 example : 0 ≤ max (-3) (b ^ 2) := by positivity
 

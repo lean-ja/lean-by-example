@@ -4,7 +4,6 @@
 
 ローカルコンテキストに `P` と `¬ P` が同時にあるなど、矛盾した状況にあるときにゴールを閉じます。
 -/
-import Mathlib.Algebra.Algebra.Basic -- `not_lt` などが使えるようにする --#
 
 variable (P Q : Prop)
 
@@ -20,13 +19,13 @@ example (x : Nat) (h : x ≠ x) : P := by contradiction
 -- 矛盾する仮定
 example (hP : P) (hnP : ¬ P) : Q := by contradiction
 
-/- 爆発律を利用するタクティクには他に [`exfalso`](./Exfalso.md) もありますが、あちらはゴールを `False` に書き換えるだけで、ゴールを閉じるところまでは行いません。-/
+/- 爆発律を利用するタクティクには他に [`exfalso`](./Exfalso.md) もありますが、あちらはターゲットを `False` に書き換えるだけで、ゴールを閉じるところまでは行いません。-/
 
 /- ## 補足
 以下の例では、`contradiction` がいかにも通りそうに見えるのですが、通りません。順序の扱いは `contradiction` の仕事ではないからです。`contradiction` にはあまり強力な前処理は備わっていないので、注意が必要です。
 -/
 
-variable (n m : ℕ)
+variable (n m : Nat)
 
 example (hl : n ≤ m) (hg : m < n) : False := by
   -- 明らかに矛盾に見えるが、 通らない
@@ -36,7 +35,14 @@ example (hl : n ≤ m) (hg : m < n) : False := by
   -- `contradiction` は知らないから。
 
   -- 次のようにして教えてあげると…
-  have := hl.not_gt
+  have : ¬ m < n := by grind
 
   -- `contradiction` が通るようになる
   contradiction
+
+/-
+代わりに [`grind`](./Grind.md) を使用するとよいでしょう。
+-/
+
+example (hl : n ≤ m) (hg : m < n) : False := by
+  grind

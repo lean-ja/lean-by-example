@@ -21,7 +21,7 @@ example : Tactic = (Syntax → TacticM Unit) := by rfl
 
 /- ### trivial タクティクの制限版
 
-[`trivial`](#{root}/Tactic/Trivial.md) タクティクの機能を制限し、`True` というゴールを閉じる機能だけを持つタクティクを構成することができます。[^trivial]
+[`trivial`](#{root}/Tactic/Trivial.md) タクティクの機能を制限し、`… ⊢ True` という形のゴールを閉じる機能だけを持つタクティクを構成することができます。[^trivial]
 
 {{#include ./Tactic/Trivial.md}}
 -/
@@ -35,14 +35,14 @@ example : Tactic = (Syntax → TacticM Unit) := by rfl
 
 /- ### And 専用 constructor
 
-[`constructor`](#{root}/Tactic/Constructor.md) タクティクの機能を制限し、`And` 型のゴールを分割する機能だけを持つタクティクを構成する例を示します。[^and_constructor]
+[`constructor`](#{root}/Tactic/Constructor.md) タクティクの機能を制限し、`… ⊢ P ∧ Q` という形のゴールを分割する機能だけを持つタクティクを構成する例を示します。[^and_constructor]
 
 {{#include ./Tactic/AndConstructor.md}}
 -/
 
 /- ### Iff 専用 constructor
 
-[`constructor`](#{root}/Tactic/Constructor.md) タクティクの機能を制限し、`P ↔ Q` という形のゴールを分解する機能だけを持つタクティクを構成する例を示します。[^iff_constructor]
+[`constructor`](#{root}/Tactic/Constructor.md) タクティクの機能を制限し、`… ⊢ P ↔ Q` という形のゴールを分解する機能だけを持つタクティクを構成する例を示します。[^iff_constructor]
 
 {{#include ./Tactic/IffConstructor.md}}
 -/

@@ -6,7 +6,7 @@ example {P Q : Prop} (hP : P) (hQ : Q) : P ∧ Q := by
   -- 穴埋め形式で証明を作ることができる
   refine ⟨?_, hQ⟩
 
-  -- ゴールが `⊢ P` になる
+  -- ターゲットが `P` になる
   show P
 
   exact hP
@@ -17,7 +17,7 @@ example {P Q : Prop} (hP : P) (hQ : Q) : P ∧ Q := by
 
 ### constructor の一般化として
 
-`refine` は [`constructor`](./Constructor.md) の代わりに使うこともできます。実際 `refine` は `constructor` よりも柔軟で、`⊢ P ∧ Q ∧ R` のような形のゴールは `constructor` よりも簡潔に分割できます。-/
+`refine` は [`constructor`](./Constructor.md) の代わりに使うこともできます。実際 `refine` は `constructor` よりも柔軟で、`… ⊢ P ∧ Q ∧ R` という形のゴールは `constructor` よりも簡潔に分割できます。-/
 
 example {P Q R : Prop} (hP : P) (hQ : Q) (hR : R) : P ∧ Q ∧ R := by
   -- ゴールを３つに分割する
@@ -38,26 +38,26 @@ example {P Q R : Prop} (hP : P) (hQ : Q) (hR : R) : P ∧ Q ∧ R := by
 
 /- ### apply の一般化として
 
-`h : P → Q` という命題があって、ゴールが `⊢ Q` であるとき `refine h ?_` は `apply h` と同様に機能するので、`refine` で [`apply`](./Apply.md) を代用することができます。 -/
+`h : P → Q` という仮定があって、ターゲットが `Q` であるとき `refine h ?_` は `apply h` と同様に機能するので、`refine` で [`apply`](./Apply.md) を代用することができます。 -/
 
 example {P Q : Prop} (hPQ : P → Q) (hP : P) : Q := by
   refine hPQ ?_
 
-  -- ゴールが `⊢ P` になる
+  -- ターゲットが `P` になる
   show P
 
   refine hP
 
 /- ### 自明なケースを示す
 
-ゴールが `⊢ P ∧ Q` であり、`P` が成り立つことが自明であった場合、いちいち `⊢ P` と `⊢ Q` の２つのサブゴールを作って示すのは面倒に思えます。こうしたとき、`refine` を使うとサブゴールを生成せずにゴールを単に `⊢ Q` に変えることができます。
+`… ⊢ P ∧ Q` という形のゴールで `P` が自明に成り立つ場合、いちいち `… ⊢ P` と `… ⊢ Q` の２つのサブゴールを作って示すのは面倒です。こうしたとき、`refine` を使うとサブゴールを生成せずにゴールを単に `⊢ Q` に変えることができます。
 -/
 
 example {P Q : Prop} (hP : P) (hQ : ¬ P ∨ Q) : P ∧ Q := by
   -- `P` が成り立つのは自明なので、`Q` だけ示せばよい
   refine ⟨by assumption, ?_⟩
 
-  -- ゴールが `⊢ Q` になる
+  -- ターゲットが `Q` になる
   guard_target =ₛ Q
 
   simp_all

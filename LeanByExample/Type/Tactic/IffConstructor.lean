@@ -1,11 +1,11 @@
 import Qq
 
-/-- ゴールが`P ↔ Q`という形をしていたら`P → Q`と`Q → P`という二つのゴールに分解する -/
+/-- ターゲットが `P ↔ Q` という形をしていたら`P → Q`と`Q → P`という二つのゴールに分解する -/
 syntax (name := iffConstructor) "iff_constructor" : tactic
 
 open Lean Elab Tactic Qq Meta
 
-/-- ゴールが `P ↔ Q` の形をしているかチェックして、
+/-- ターゲットが `P ↔ Q` の形をしているかチェックして、
 `P ↔ Q` の形をしていたら `P` と `Q` をそれぞれ返す -/
 def extractIffGoals : TacticM (Q(Prop) × Q(Prop)) := do
   have tgt : Q(Prop) := ← getMainTarget -- 右辺でQqを使用していないのでhaveを使う
@@ -23,7 +23,7 @@ def evalIffConstructor : Tactic := fun _stx => withMainContext do
   have mp : Q($p → $q) := ← mkFreshExprSyntheticOpaqueMVar q($p → $q) (tag := `mp)
   have mpr : Q($q → $p) := ← mkFreshExprSyntheticOpaqueMVar q($q → $p) (tag := `mpr)
 
-  -- ゴールを`?_ ↔ ?_`の形にはめる
+  -- ターゲットを `?_ ↔ ?_`の形にはめる
   goal.assign q(Iff.intro $mp $mpr)
 
   -- アクティブなゴールのリストは自動的には更新されないので、

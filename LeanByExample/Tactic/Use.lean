@@ -2,7 +2,7 @@
 
 `use` タクティクは、「～を満たす `x` が存在する」という命題を示すために、証拠になる `x` を具体的に示します。
 
-ゴールが `⊢ ∃ x, P x` のとき、`x : X` がローカルコンテキストにあれば、`use x` によりゴールが `⊢ P x` に変わります。同時に、`P x` が自明な場合は証明が終了します。
+ターゲットが `∃ x, P x` のとき、`x : X` がローカルコンテキストにあれば、`use x` によりターゲットが `P x` に変わります。同時に、`P x` が自明な場合は証明が終了します。
 -/
 import Mathlib.Tactic.Use
 import Mathlib.Tactic.Linarith
@@ -10,7 +10,7 @@ set_option warn.sorry false --#
 
 example {α : Type} (P : α → Prop) (x : α) : ∃ y, P y := by
   use x
-  -- ゴールが `P x` に変わる
+  -- ターゲットが `P x` に変わる
   guard_target =ₛ P x
 
   sorry
@@ -44,7 +44,7 @@ def parse (cat : Name) (s : String) : MetaM Syntax := do
 #eval parse `tactic "exists (discharger := linarith) 1"
 
 /- ### Exists 以外の型にも使用できる
-`exists` は、ゴールの型が `Exists` であるという想定をしているため、たとえばフィールドの数が３以上であるような構造体に対して使うとエラーになります。
+`exists` は、ターゲットが `Exists` の適用であるという想定をしているため、たとえばフィールドの数が３以上であるような構造体に対して使うとエラーになります。
 -/
 
 /-- 例示のための構造体。フィールドの数が `Exists` より多い -/

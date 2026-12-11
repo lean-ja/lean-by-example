@@ -1,11 +1,11 @@
 /- # right
-ゴールが `⊢ P ∨ Q` であるとき、`right` はゴールを `⊢ Q` に変えます。類似のタクティクに [left](./Left.md) があります。-/
+ターゲットが `P ∨ Q` であるとき、`right` はターゲットを `Q` に変えます。類似のタクティクに [left](./Left.md) があります。-/
 variable (P Q : Prop)
 
 example (hQ : Q) : P ∨ Q := by
   right
 
-  -- ゴールが変わる
+  -- ターゲットが変わる
   guard_target =ₛ Q
 
   assumption

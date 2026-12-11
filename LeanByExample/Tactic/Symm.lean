@@ -2,14 +2,14 @@
 
 `symm` は、等式や同値性などの対称な関係の向きを反転するタクティクです。
 
-たとえばゴールが `b = a` であるとき、`symm` を実行するとゴールは `a = b` に変わります。-/
+たとえばターゲットが `b = a` であるとき、`symm` を実行するとターゲットは `a = b` に変わります。-/
 
 variable {a b c : Nat}
 
 example (h : a = b) : b = a := by
   symm
 
-  -- ゴールが反転する
+  -- ターゲットが反転する
   guard_target =ₛ a = b
 
   assumption
@@ -34,7 +34,7 @@ example (h : a = b) (ha : a + c = 0) : b + c = 0 := by
 example {P Q : Prop} (h : Q ↔ P) : P ↔ Q := by
   symm
 
-  -- ゴールが反転する
+  -- ターゲットが反転する
   guard_target =ₛ Q ↔ P
 
   assumption
