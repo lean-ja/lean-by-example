@@ -70,7 +70,7 @@ def Rat.pow2ToBase10Pos (x : Rat) : String :=
 def Rat.pow2ToBase10 (x : Rat) : String :=
   if 0 ≤ x then x.pow2ToBase10Pos else "-" ++ (-x).pow2ToBase10Pos
 
-/-- `Float` を丸めを行わずに正確に表示する -/
+/-- 有限の `Float` の値を丸めずに10進小数で表示する。NaN と正負の無限大は `"0.0"` になる。 -/
 def Float.toExactDecimal (x : Float) : String := x.toRat0.pow2ToBase10
 
 /-- info: "0.1000000000000000055511151231257827021181583404541015625" -/
