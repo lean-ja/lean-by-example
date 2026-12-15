@@ -32,7 +32,7 @@ error: Could not synthesize a `ToExpr`, `Repr`, or `ToString` instance for type
 
 /- ## Repr が満たすべきルール
 
-`Repr` の出力は Lean のコードとしてパース可能なものに可能な限り近くなければならない、つまり Lean のコードとして実行可能であることが期待されます。このルールは 次のように `Repr` のドキュメントコメントに書かれています。
+`Repr` の出力は、できる限り、元の値を表す Lean のコードに近づけるのが目安です。ただし、出力をそのまま Lean に書き戻して同じ型の値を得られることは保証されません。次のように `Repr` のドキュメントコメントに書かれています。
 
 {{#include ./Repr/Doc.md}}
 -/
@@ -88,7 +88,7 @@ def origin' : Point' Nat := ⟨0, 0⟩
 -- 評価できる
 #eval origin'
 
-/- なお `Repr` の実装が満たすべきルールとして「出力は実行可能な Lean のコードでなければならない」というものがあるので、自分で構文を用意しない限り `deriving` を使わずに `Repr` インスタンスを実装する機会はないはずです。 -/
+/- `deriving` の出力が用途に合わなければ、新しい構文を用意しなくても `Repr` インスタンスを手書きできます。 -/
 
 /- ### ToString インスタンスから作る
 [`ToString`](#{root}/TypeClass/ToString.md) クラスのインスタンスから、`Repr` のインスタンスを得ることができます。
