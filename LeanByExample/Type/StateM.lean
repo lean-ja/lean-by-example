@@ -52,7 +52,8 @@ def StateM.seqFib (n : Nat) : List Nat :=
   -- 空の状態から出発して、計算を実行した後、
   -- その時点で状態として保持している値を取り出す
   let (_val, log) := (StateM.fibonacci n).run {}
-  Prod.snd <$> log.dict.toList
+  (List.range (n + 1)).filterMap fun i => log.dict[i]?
 
 #guard StateM.nthFib 22 = 17711
+#guard StateM.seqFib 0 = [0]
 #guard StateM.seqFib 10 = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
