@@ -8,7 +8,7 @@ def main : IO Unit := do
 
   let mut finish := false
   while !finish do
-    let yourHand ← getUserHand
+    let some yourHand ← getUserHand | return ()
 
     let cpuHand ← getRandomHand
     IO.println s!"私は{cpuHand}を出したよ！"
