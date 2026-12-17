@@ -30,18 +30,20 @@ instance : ToString Hand where
   toString := Hand.toString
 
 /-
-次に、ユーザから受け取る文字列をパースして `Hand` に変換する関数を用意しましょう。文字列のパースに成功するとは限りませんが、その場合は成功するまで繰り返し何度でも入力を促すことにします。
+次に、ユーザから受け取る文字列をパースして `Hand` に変換する関数を用意しましょう。文字列のパースに成功するとは限りませんが、その場合は成功するまで繰り返し何度でも入力を促すことにします。入力がEOFに達したら、ゲームを終了します。
 -/
 
 /-- ユーザからの入力を受け取る -/
-def getUserInput : IO String := do
+def getUserInput : IO (Option String) := do
   -- 入力待ちを表す記号を表示
   IO.print "> "
 
   let stdin ← IO.getStdin
   let input ← stdin.getLine
-  let result := input.trimAscii.copy
-  return result
+  -- 空行には改行が含まれるので、空文字列になるのはEOFのときだけ
+  if input.isEmpty then
+    return none
+  return some input.trimAscii.copy
 
 /-- 文字列を読んで Hand に変換する -/
 def parseHand (input : String) : Option Hand :=
@@ -52,13 +54,13 @@ def parseHand (input : String) : Option Hand :=
   | _ => none
 
 /-- ユーザからの入力を受け取ってパース済みの値を返す。
-パースに失敗した場合は、成功するまで繰り返す -/
-partial def getUserHand : IO Hand := do
-  let userInput ← getUserInput
+パースに失敗した場合は、成功するかEOFに達するまで繰り返す -/
+partial def getUserHand : IO (Option Hand) := do
+  let some userInput ← getUserInput | return none
   let some hand := parseHand userInput |
     IO.println "そんな手はないよ！もう一回！"
     getUserHand
-  return hand
+  return some hand
 
 /-
 ここまで終わったら、いったんここまでのコードを使って `main` 関数を実装してみます。
