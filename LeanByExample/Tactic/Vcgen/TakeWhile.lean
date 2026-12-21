@@ -35,10 +35,8 @@ theorem takeWhileReturn_spec (p : α → Bool) (l : List α) :
   apply Id.of_run_eq_wp h
 
   vcgen invariants
-  · Invariant.withEarlyReturnNewDo Prop
-    (onContinue := fun pref _ (result : List α) =>
-      result = pref ∧ result = pref.takeWhile p)
-    (onReturn := fun ret (result : List α) => ret = result ∧ result = l.takeWhile p)
+  · fun pref _ (result : List α) =>
+      result = pref ∧ result = pref.takeWhile p
   all_goals simp_all <;> grind
 
 /-- `takeWhile` を命令型スタイルで実装したもの。
