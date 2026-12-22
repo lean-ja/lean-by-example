@@ -19,10 +19,6 @@ def binaryExpo (root n : Nat) : Nat := Id.run do
 open Std.WP
 
 @[grind =]
-theorem Nat.Grind.pow_zero {n a : Nat} (h : a = 0) : n ^ a = 1 := by
-  simp_all
-
-@[grind =]
 theorem Nat.pow_mul_self_halve_of_even (x e : Nat) (he : e % 2 = 0) :
     (x * x) ^ (e / 2) = x ^ e := calc
   _ = (x ^ 2) ^ (e / 2) := by grind
@@ -33,7 +29,7 @@ theorem Nat.pow_mul_self_halve_of_even (x e : Nat) (he : e % 2 = 0) :
 theorem Nat.mul_pow_sub_one_of_odd (x e : Nat) (he : e % 2 = 1) :
     x * x ^ (e - 1) = x ^ e := calc
   _ = x ^ (1 + (e - 1)) := by grind
-  _ = x ^ e := by congr; grind
+  _ = x ^ e := by grind
 
 -- `vcgen` は実験的機能だよという警告を消す
 set_option experimental.vcgen true in
@@ -43,9 +39,16 @@ theorem binaryExpo_spec (root n : Nat) :
   generalize h : binaryExpo root n = r
   apply Id.of_run_eq_wp h
 
+  -- grind を誘導するための補題
+  have pow_zero (x e : Nat) (h : e = 0) : x ^ e = 1 := by
+    simp_all
+  have pow_one (x e : Nat) (h : e = 1) : x ^ e = x := by
+    simp_all
+
   vcgen invariants
   -- 不変条件の指定。
   -- `pref` は処理済みの要素のリストで、その長さがループの反復回数に一致する
   -- ローカル可変変数は定義順に拘束される。
   · fun pref _ (x, y, e) => y * x ^ e = root ^ n ∧ e + pref.length ≤ n
+  
   with finish
