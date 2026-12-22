@@ -216,67 +216,63 @@ Eq.refl : ∀ {α : Sort u_1} (a : α), a = a
 --#--
 
 /- ## 非可述性 { #Impredicativity }
-もう一つの重要な `Prop` と `Type` の差異が **非可述性(impredicativity)** です。非可述性について簡単に概略を述べるのは難しいので、まず例から入りましょう。
 
-型 `α : Type` 上の述語 `P : α → Prop` があるとき、`α` で量化された `∀ x : α, P x` は再び命題になります。
+`Prop` と `Type` のもう一つの重要な違いは、**非可述性(impredicativity)** です。自然数の偶数全体を例に考えてみましょう。
+
+自然数の部分集合は、各自然数がその集合に属するかどうかを表す述語 `Nat → Prop` として表せます。偶数の集合 `Even` は、2 で割った余りが 0 になる自然数の集合です。
 -/
-section
-  -- 何かの型
-  variable (α : Type)
 
-  -- α 上の述語
-  variable (P : α → Prop)
+namespace Impredicativity --#
 
-  -- 量化しても再び命題になる
-  #check (∀ (x : α), P x : Prop)
-end
-/- 更に一般的に、`α` 上の述語 `α → Prop` に対して量化しても、再び命題になります。-/
-section
-  variable (α : Type) (x : α) (P : α → Prop)
+/-- `α` の部分集合 -/
+def Set (α : Type u) := α → Prop
 
-  -- 任意の命題 P に対して P x が成り立つ、という命題
-  #check (∀ P : α → Prop, P x)
-end
+instance {α : Type u} : Membership α (Set α) := ⟨fun s x => s x⟩
+
+/-- 偶数の集合 -/
+def Even : Set Nat := fun n => n % 2 = 0
+
 /-
-上記の挙動は `Prop` が命題の型であるという直観的解釈と合致しており、自然な挙動だと感じられると思います。しかしながら、「任意の述語 `P` に対して」と量化して命題を定義することが許されるということは、自分自身に言及するような述語も作ることができるということになります。たとえば、以下の例を考えてみましょう。-/
-
--- α を型とする
-opaque α : Type
-
-/-- α 上の述語 P に対して、それが簡単なものかそうでないか判定する述語 -/
-opaque simple (P : α → Prop) : Prop
-
-/-- `x : α` は「簡単な述語を成り立たせることがない」という述語。
-このとき項 `x : α` は「難解である」と呼ぶことにする。 -/
-def anti_simple (x : α) : Prop :=
-  ∀ P : α → Prop, simple P → ¬ P x
-
-/- ここで定義した `anti_simple` という述語は、`α` 上の述語全体に対する量化を含んでいますが、自分自身が `α` 上の述語であるため、自分自身に言及していることになります。いわば定義が循環しています。一般に定義されているものそれ自身が含まれるような定義のことを、**非可述的(impredicative)** であると呼ぶのですが、これはまさに非可述的な定義になっています。
-
-`anti_simple` について、まさに `anti_simple` が自分自身に言及しているということを用いた証明の例を以下に示しておきましょう。
+`Even` は 0 を含み、`n` を含むなら `n + 2` も含みます。
 -/
 
--- 難解な項が存在するならば、`anti_simple` 自身は簡単ではない
-example (ex : ∃ x, anti_simple x) : ¬ simple anti_simple := by
-  -- 難解な項 x を取り出す
-  obtain ⟨x, ex⟩ := ex
+example : 0 ∈ Even := by
+  rfl
 
-  -- anti_simple が簡単だと仮定する
-  intro (h : simple anti_simple)
+example : n ∈ Even → n + 2 ∈ Even := by
+  dsimp [(· ∈ ·), Even]
+  grind
 
-  -- anti_simple 自身が α 上の述語であることから、
-  -- anti_simple 自身が簡単ではないことがわかる
-  have := ex anti_simple h
+/-
+自然数の部分集合 `S` がこの二つの条件を満たすことを、`EvenLike S` と書きます。
+-/
 
-  -- これは矛盾
-  contradiction
+def EvenLike (S : Set Nat) : Prop :=
+  0 ∈ S ∧ ∀ n, n ∈ S → n + 2 ∈ S
 
-/- 以上が非可述性についての直観的な説明です。より形式的には、型宇宙 `U` に対して、`U` が非可述的であるとは `∀ a : U, a` の型が `U` 自身になることをいいます。 -/
+/-
+次に、`EvenLike` を満たすすべての集合の共通部分を `Even'` とします。つまり、`n ∈ Even'` とは、`EvenLike` を満たすすべての `S` に `n` が属することです。
+-/
 
--- 命題の宇宙 Prop は非可述的
+def Even' : Set Nat := fun n =>
+  ∀ S : Set Nat, EvenLike S → n ∈ S
+
+/-
+ここで `Set Nat` は `Type` に属しますが、そのすべての要素 `S` にわたって量化した式は、依然として `Prop` に属します。そのため、`Even'` 自身も `Set Nat` の要素になります。量化の範囲には `Even'` 自身が含まれますが、定義の右辺に `Even'` が現れるわけではありません。
+-/
+
+#check (Set Nat : Type)
+
+variable (n : Nat) in
+#check (∀ S : Set Nat, EvenLike S → n ∈ S : Prop)
+
+end Impredicativity --#
+
+/-
+一般に、Lean では `P x` が命題なら、`x` の型がどの宇宙に属していても、`∀ x, P x` は命題になります。これが `Prop` の非可述性です。対照的に、`Type` では、たとえば `∀ a : Type, a` は `Type` ではなく `Type 1` に属します。
+-/
+
 #check (∀ a : Prop, a : Prop)
-
--- 型宇宙 Type は非可述的ではなく、可述的
 #check (∀ a : Type, a : Type 1)
 
 /- [^large_elim]: "large elimination" という用語は、The Hitchhiker's Guide to Logical Verification の 12.2.3 節より拝借しました。 -/
