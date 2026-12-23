@@ -5,7 +5,8 @@
 -/
 
 -- 決定可能な命題を決定する関数 decide が存在する
-#check (decide : (P : Prop) → [Decidable P] → Bool)
+example : (P : Prop) → [Decidable P] → Bool :=
+  decide
 
 /-
 つまり一言で言えば、`decide` とは「計算すればわかる」ことを証明または反証するためのタクティクです。
@@ -62,7 +63,7 @@ theorem odd_seven : Odd (7 : Int) := by
 
 /- ## よくあるエラー
 
-`decide` は、[整礎再帰](#{root}/Modifier/TerminationBy.md) を使って定義された関数に対してはそのまま使用することができません。[`native_decide`](#{root}/Tactic/NativeDecide.md) タクティクを使えば一応証明は可能です。
+`decide` は、[整礎再帰](#{root}/Modifier/TerminationBy.md) を使って定義された関数に対してはそのまま使用することができません。`cbv` タクティクを使えば証明が可能です。
 -/
 
 /-- 文字列を指定した長さになるまで特定の文字で埋める関数 -/
@@ -79,5 +80,5 @@ example : String.padWith "abc" 'x' 5 = "xxabc" := by
   -- decide は整礎再帰の関数には使えない
   fail_if_success decide
 
-  -- 一応証明できる
-  native_decide
+  -- 証明できる
+  cbv
