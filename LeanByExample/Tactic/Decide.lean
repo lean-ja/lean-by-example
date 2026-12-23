@@ -5,8 +5,7 @@
 -/
 
 -- 決定可能な命題を決定する関数 decide が存在する
-example : (P : Prop) → [Decidable P] → Bool :=
-  decide
+#check (decide : (P : Prop) → [Decidable P] → Bool)
 
 /-
 つまり一言で言えば、`decide` とは「計算すればわかる」ことを証明または反証するためのタクティクです。
