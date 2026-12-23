@@ -95,20 +95,22 @@ def findSumZeroPair (l : List Int) : Bool := Id.run do
 前者の解釈を採用したとするなら、その関数の型は `String → HashSet String` であるべきです。そうすれば型からより多くの情報が得られるほか、重複を除くための処理が簡潔になるからです。
 -/
 
-open String Pos in
-
 /-- ある文字列の部分文字列を重複を除いて全列挙する -/
 def allSubstrings (s : String) : HashSet String := Id.run do
   let mut result : HashSet String := {}
   for j in [1 : s.length + 1] do
     for i in [0 : j] do
-      let sub := Raw.extract s ⟨i⟩ ⟨j⟩
+      let sub := ((s.drop i).take (j - i)).copy
       result := result.insert sub
   return result.insert ""
 
 #guard (allSubstrings "aaa").toList = ["", "aaa", "a", "aa"]
 
 #guard (allSubstrings "abc").toList = ["", "abc", "bc", "c", "a", "ab", "b"]
+
+#guard
+  let actual := allSubstrings "あい"
+  actual.size == 4 && ["", "あ", "い", "あい"].all actual.contains
 
 /-
 [^chaining]: チェイン法によるハッシュテーブルの実装については、詳しくは Pat Morin著・堀江、陣内、田中訳「みんなのデータ構造」（ラムダノート）を参考にしてください。
