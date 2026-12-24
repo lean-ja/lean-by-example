@@ -39,40 +39,42 @@ theorem ex_prop_ext (a b : Prop) (p : Prop → Prop) (h : a ↔ b) (h₁ : p a) 
 /- ### 商の公理 Quot.sound
 任意の型 `α : Sort u` と `α` 上の2項関係 `r : α → α → Prop` に対して、その商(quotient)を作ることができます。商の概念は、以下に示す複数の定数から構成されます。
 -/
-section
-  universe u
+section --#
 
-  variable {α : Sort u}
+universe u
 
-  -- 商
-  #check (Quot : (α → α → Prop) → Sort u)
+variable {α : Sort u}
 
-  -- 商の構築
-  #check (Quot.mk : (r : α → α → Prop) → α → Quot r)
+-- 商
+#check (Quot.{u} : (α → α → Prop) → Sort (max 1 u))
 
-  -- 帰納法の原理。
-  -- 任意の部分集合 `β ⊆ Quot r` に対して、
-  -- β が `Quot.mk r a` の形の項を全て含むならば、
-  -- β は商 `Quot r` 全体に一致する。
-  #check (Quot.ind :
-    {r : α → α → Prop} → {β : Quot r → Prop}
-    → (∀ a, β (Quot.mk r a)) → ∀ q, β q)
+-- 商の構築
+#check (Quot.mk : (r : α → α → Prop) → α → Quot r)
 
-  -- 要するに商 `Quot r` の全ての項は `Quot.mk r a` の形をしている。
-  -- Quot.ind から直ちに従う。
-  example (r : α → α → Prop) (q : Quot r) : ∃ a : α, q = Quot.mk r a := by
-    have := Quot.ind (β := fun q => ∃ a : α, q = Quot.mk r a)
-    apply this
-    intro a
-    exists a
+-- 帰納法の原理。
+-- 任意の部分集合 `β ⊆ Quot r` に対して、
+-- β が `Quot.mk r a` の形の項を全て含むならば、
+-- β は商 `Quot r` 全体に一致する。
+#check (Quot.ind :
+  {r : α → α → Prop} → {β : Quot r → Prop}
+  → (∀ a, β (Quot.mk r a)) → ∀ q, β q)
 
-  -- 関数の商へのリフト。
-  -- 関数 `f : α → β` が、関係 `r` に関して合同性を持つならば、
-  -- `f` をリフトして関数 `Quot r → β` が得られる。
-  #check (Quot.lift :
-    {r : α → α → Prop} → {β : Sort u} → (f : α → β)
-    → (∀ a b, r a b → f a = f b) → Quot r → β)
-end
+-- 要するに商 `Quot r` の全ての項は `Quot.mk r a` の形をしている。
+-- Quot.ind から直ちに従う。
+example (r : α → α → Prop) (q : Quot r) : ∃ a : α, q = Quot.mk r a := by
+  have := Quot.ind (β := fun q => ∃ a : α, q = Quot.mk r a)
+  apply this
+  intro a
+  exists a
+
+-- 関数の商へのリフト。
+-- 関数 `f : α → β` が、関係 `r` に関して合同性を持つならば、
+-- `f` をリフトして関数 `Quot r → β` が得られる。
+#check (Quot.lift :
+  {r : α → α → Prop} → {β : Sort u} → (f : α → β)
+  → (∀ a b, r a b → f a = f b) → Quot r → β)
+
+end --#
 /- 商の公理 `Quot.sound` は上記の「商のような」概念を本物の商にします。-/
 
 -- `r a b` が成り立つならば、商に送った時に同じ値になることを主張する。
@@ -94,23 +96,25 @@ r a b → Quot.mk r a = Quot.mk r b
 
 この中で `Quot.sound` だけが「公理」と呼ばれ、特別扱いされているのは何故でしょうか。以下のように商の公理以外の部分を Lean の[帰納型](#{root}/Declarative/Inductive.md)を使って構成してみると理解できるかもしれません。
 -/
-section
-  universe u
-  variable {α : Type}
+section --#
 
-  /-- 標準ライブラリの Quot を真似して自作した型 -/
-  inductive MyQuot (r : α → α → Prop) : Type u where
-    | mk (a : α)
+universe u
+variable {α : Type}
 
-  -- 商型のコンストラクタ
-  #check (MyQuot.mk : {r : α → α → Prop} → α → MyQuot r)
+/-- 標準ライブラリの Quot を真似して自作した型 -/
+inductive MyQuot (r : α → α → Prop) : Type u where
+  | mk (a : α)
 
-  -- 自動生成された商型の帰納法の原理
-  -- Quot.ind とそっくりであることがわかる
-  #check (MyQuot.rec :
-    {r : α → α → Prop} → {β : MyQuot r → Sort _}
-    → (mk : ∀ a : α, β (MyQuot.mk a)) → ∀ q, β q)
-end
+-- 商型のコンストラクタ
+#check (MyQuot.mk : {r : α → α → Prop} → α → MyQuot r)
+
+-- 自動生成された商型の帰納法の原理
+-- Quot.ind とそっくりであることがわかる
+#check (MyQuot.rec :
+  {r : α → α → Prop} → {β : MyQuot r → Sort _}
+  → (mk : ∀ a : α, β (MyQuot.mk a)) → ∀ q, β q)
+
+end --#
 /- ここで、関数の商へのリフト `Quot.lift` に対応するものを具体的に関数として作ることができます。-/
 
 /-- 商へのリフトの対応物 -/
