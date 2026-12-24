@@ -24,6 +24,9 @@ example : foo = "hello" := rfl
 しかし、当然ながらこれによって証明の健全性は保証されません。
 -/
 
+-- native_decide を使うのに必要
+set_option trustEvalAsAxioms true in
+
 example : foo = "world" := by
   native_decide
 
