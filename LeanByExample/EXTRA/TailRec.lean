@@ -138,13 +138,13 @@ def fibTR (n : Nat) : Nat := fibAux n 0 1
 --#--
 /-- error: It took more than one second for the command to run. -/
 #guard_msgs (error) in
-#in_second #eval fib 32
+#in_second #eval fib 35
 --#--
-#eval fib 32
+#eval fib 35
 
 -- 計算がすぐ終わる
-#in_second #eval fibTR 32 --#
-#eval fibTR 32
+#in_second #eval fibTR 35 --#
+#eval fibTR 35
 
 /-
 「末尾再帰の形にすると高速になるのは分かったが、複雑になるから証明に使うときは嫌だなあ」という感想を持たれたでしょうか？実は Lean では「証明では実装 `A` を使用し、実行時は効率的な別の実装 `B` を使用する」ということができます。詳しくは [`[csimp]`](#{root}/Attribute/Csimp.md) のページを参照してください。 -/
