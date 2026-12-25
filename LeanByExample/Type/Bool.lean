@@ -16,4 +16,4 @@ deriving BEq
 example : Bool := Foo.bar == Foo.bar
 example : Bool := Foo.bar != Foo.baz
 
-/- 真偽を表すという点で [`Prop`](./Prop.md) と似ていますが、`Bool` の項は簡約すれば必ず `true` か `false` になるため計算可能であるという含みがあります。-/
+/- 真偽を表すという点で [`Prop`](./Prop.md) と似ていますが、`Bool` は真偽値を計算結果として扱うためによく使われます。ただし、`Bool` の項が常に `true` か `false` に簡約できるとは限らず、[`noncomputable`](#{root}/Modifier/Noncomputable.md) な定義も可能です。-/
