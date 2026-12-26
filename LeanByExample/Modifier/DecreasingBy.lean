@@ -47,11 +47,13 @@ def Nat.toListNat (n : Nat) : List Nat :=
     Nat.toListNat (n / 10) ++ [(n % 10)]
 
 end Have --#
-/- ## 部分関数を禁止するのはなぜか？ { #PartialNotAllowed }
+/- ## なぜ再帰の停止性を示すのか？ { #PartialNotAllowed }
 
-そもそもなぜ Lean では関数の停止性を示す必要があるのでしょうか？それは、Lean の論理体系の健全性を保つためです。[^recursive]
+通常の再帰関数の定義では、Lean は停止性を確認します。これは、Lean の論理体系の健全性を保つためです。[^recursive]
 
-[カリー・ハワード同型対応](#{root}/Type/Prop.md#CH)によれば「帰納法は再帰」なので、停止しない再帰を許すことは直接的に「終了しない帰納法」を許すことに繋がり、矛盾をもたらすことになってしまいます。
+ただし、停止する保証のない再帰関数も定義できます。[`partial`](#{root}/Modifier/Partial.md) を使うと、関数の型が空でない場合に、定義の本体を証明から展開できない形で実行用の実装を与えられます。[`partial_fixpoint`](#{root}/Modifier/PartialFixpoint.md) を使える場合は、停止性を示さなくても、定義の等式を証明で使えます。
+
+[カリー・ハワード同型対応](#{root}/Type/Prop.md#CH)によれば「帰納法は再帰」なので、停止しない再帰を証明で無制限に使えると、「終了しない帰納法」で任意の命題を証明できてしまいます。
 -/
 
 set_option linter.defProp false in --#
@@ -62,7 +64,7 @@ unsafe def loop_thm (P : Prop) : P :=
 unsafe example : False := loop_thm False
 
 /-
-定理ではなくて通常の関数の場合も、停止しない関数を野放図に許すと矛盾を導くことができます。例として、以下の「`Option` 値の点列から `some` であるようなものを探す関数」を考えてみましょう。この関数は引数の点列の `f` がいつか `some` になる保証がないので、無限に計算が終わらない可能性があります。
+命題の証明を返す関数でなくても、停止しない再帰を無制限に許し、その結果を安全な証明で使えると矛盾を導けます。例として、以下の「`Option` 値の点列から `some` であるようなものを探す関数」を考えてみましょう。この関数は引数の点列の `f` がいつか `some` になる保証がないので、無限に計算が終わらない可能性があります。
 -/
 variable {α : Type}
 
@@ -77,7 +79,7 @@ unsafe def search (f : Nat → Option α) (start : Nat) : α :=
 -- `α` は任意なので、どんな型の項でも作れることになる
 unsafe def anything : α := search (fun _ => none) 0
 
-/- したがって特に `Empty` 型の項を作ることもできて、[カリー・ハワード同型対応](#{root}/Type/Prop.md#CH)により「型の項を作る」ことは「命題を証明する」ことに対応するので、矛盾が導かれたことになってしまいます。 -/
+/- もしこの `anything` を安全な証明から使えたなら、`Empty` の項から `False` を示せてしまいます。実際には `anything` は `unsafe` なので、安全な証明からは参照できません。 -/
 
 unsafe example : False := by
   have _ : Empty := anything
