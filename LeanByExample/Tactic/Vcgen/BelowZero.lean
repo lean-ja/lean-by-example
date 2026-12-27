@@ -66,20 +66,14 @@ end List
 
 open Std.WP
 
--- `vcgen` は実験的機能だよという警告を消す
+-- `vcgen` は実験的機能という警告を消す
 set_option experimental.vcgen true in
 
 theorem belowZero_iff {l : List Int} : belowZero l ↔ l.HasPrefix (fun l => l.sum < 0) := by
   generalize h : belowZero l = res
   apply Id.of_run_eq_wp h
   vcgen invariants
-  -- 早期終了がある場合の不変条件
-  · Invariant.withEarlyReturnNewDo Prop
-    -- 早期終了しなかった場合、現在の接頭辞の和が `balance` に等しく、
-    -- かつ「今までループで見てきた部分」は「和が0未満になる接頭辞」を持たない
-    (onContinue := fun pref _ (balance : Int) =>
-      balance = pref.sum ∧ ¬ pref.HasPrefix (fun l => l.sum < 0))
-
-    -- 早期終了した場合、返り値の`ret`は`true`であり、かつ和が0未満になる接頭辞がある
-    (onReturn := fun ret (balance : Int) => ret = true ∧ l.HasPrefix (fun l => l.sum < 0))
-  all_goals simp_all <;> grind
+  -- `balance` は処理済みの部分の和で、ここまでの累計は一度も負になっていない。
+  · fun pref _ (balance : Int) =>
+      balance = pref.sum ∧ ¬ pref.HasPrefix (fun l => l.sum < 0)
+  with finish
