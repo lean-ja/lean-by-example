@@ -38,6 +38,9 @@ opaque opaque_greet : String := "hello world!"
 -- 等しいものだという判定はできる
 #eval opaque_greet == greet
 
+-- native_decide を使用するのに必要
+set_option trustEvalAsAxioms true in
+
 example : opaque_greet = greet := by
   -- 等しいことの証明が rfl ではできない
   fail_if_success rfl

@@ -38,6 +38,7 @@ constructor:
 * `axioms`
 * `eqns`
 * `equations`
+* `raw`
 * `sig`
 * `tactic`
 -/
@@ -48,7 +49,7 @@ def parse (cat : Name) (s : String) : MetaM Syntax := do
   ofExcept <| runParserCategory (← getEnv) cat s
 
 /--
-error: <input>:1:7: expected 'axioms', 'eqns', 'equations', 'sig', 'tactic', identifier or string literal
+error: <input>:1:7: expected 'axioms', 'eqns', 'equations', 'raw', 'sig', 'tactic', identifier or string literal
 -/
 #guard_msgs in --#
 #eval parse `command "#print axiom"
