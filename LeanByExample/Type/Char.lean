@@ -33,7 +33,7 @@ structure Char where
   /-- Unicode スカラー値 -/
   val : UInt32
 
-  /-- `val` が Unicode スカラー値であること（サロゲートの符号位置は含まない） -/
+  /-- `val` が Unicode スカラー値であること -/
   valid : val.isValidChar
 
 end Hidden --#
