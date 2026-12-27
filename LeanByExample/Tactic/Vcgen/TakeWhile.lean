@@ -33,11 +33,10 @@ theorem takeWhileReturn_spec (p : α → Bool) (l : List α) :
     takeWhileReturn p l = l.takeWhile p := by
   generalize h : takeWhileReturn p l = r
   apply Id.of_run_eq_wp h
-
   vcgen invariants
   · fun pref _ (result : List α) =>
       result = pref ∧ result = pref.takeWhile p
-  all_goals simp_all <;> grind
+  with finish
 
 /-- `takeWhile` を命令型スタイルで実装したもの。
 `break` 文を使うバージョン。-/
