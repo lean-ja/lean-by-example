@@ -140,9 +140,9 @@ end
 #guard_msgs in --#
 #detect_classical Classical.em
 
-/- ## \#print opaque: opaque/partial 依存の確認
+/- ## \#print opaques: opaque/partial 依存の確認
 
-[`opaque`](#{root}/Declarative/Opaque.md) コマンドによって定義された名前や、[`partial`](#{root}/Modifier/Partial.md) コマンドによって定義された関数への依存を見つけ出したいとき、`#print opaque` というサブコマンドが利用できます。
+[`opaque`](#{root}/Declarative/Opaque.md) コマンドによって定義された名前や、[`partial`](#{root}/Modifier/Partial.md) コマンドによって定義された関数への依存を見つけ出したいとき、`#print opaques` というサブコマンドが利用できます。
 
 {{#include ./Print/PrintOpaque.md}}
 -/
