@@ -144,5 +144,5 @@ end
 
 [`opaque`](#{root}/Declarative/Opaque.md) コマンドによって定義された名前や、[`partial`](#{root}/Modifier/Partial.md) コマンドによって定義された関数への依存を見つけ出したいとき、`#print opaques` というサブコマンドが利用できます。
 
-{{#include ./Print/PrintOpaque.md}}
+{{#include ./Print/PrintOpaques.md}}
 -/
