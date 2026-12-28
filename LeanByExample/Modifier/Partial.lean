@@ -106,9 +106,9 @@ fun x => Nat.brecOn x factorial._f
 #print factorial
 
 /-
-ある関数・定数が `partial` な関数に依存しているかチェックしたい場合は、`#print opaque` コマンドを使用することでできます。
+ある関数・定数が `partial` な関数に依存しているかチェックしたい場合は、`#print opaques` コマンドを使用することでできます。
 
-{{#include ./Partial/PrintOpaque.md}}
+{{#include ./Partial/PrintOpaques.md}}
 -/
 
 /- ## 例外的な挙動
