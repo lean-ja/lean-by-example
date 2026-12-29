@@ -2,41 +2,37 @@
 
 `partial` は、Lean による再帰関数の停止性チェックを「停止性を証明することなく」抑制するための修飾子です。おそらく部分関数(partial function)に名前の由来があります。部分関数とは、ある入力に対しては停止しないような関数のことです。
 
-Lean では再帰関数も再帰的でない関数と同様に定義できますが、扱いは異なります。再帰的な関数 `f` を定義すると、Lean は `f` がすべての入力に対して必ず有限回の再帰で停止することを証明しようとします。自動的な証明が失敗すると、エラーになってしまいます。（そもそもなぜ部分関数が許可されないのかについては[停止性を気にするのはなぜか？](#{root}/Modifier/DecreasingBy.md#termination)を参照のこと。）
+Lean では再帰関数も再帰的でない関数と同様に定義できますが、扱いは異なります。再帰的な関数 `f` を定義すると、Lean は `f` がすべての入力に対して必ず有限回の再帰で停止することを証明しようとします。自動的な証明が失敗すると、エラーになってしまいます。（そもそもなぜ停止性を証明しようとするのかについては[停止性を気にするのはなぜか？](#{root}/Modifier/DecreasingBy.md#termination)を参照のこと。）
 -/
-namespace WithoutPartial --#
 
--- 何も指定しないと、停止することが Lean にはわからないのでエラーになる
-/--
-error: fail to show termination for
-  WithoutPartial.M
--/
-#guard_msgs (substring := true) in --#
-/-- McCarthy の 91 関数 -/
-def M (n : Nat) : Nat :=
-  if n > 100 then
-    n - 10
-  else
-    M (M (n + 11))
+-- 停止しない再帰関数なのでエラーになる
+#guard_msgs (drop error) in --#
+def Error.explode (n : Nat) : Nat :=
+  1 + explode n
 
-end WithoutPartial --#
+--#--
+/-- info: 'Error.explode' depends on axioms: [sorryAx] -/
+#guard_msgs in --#
+#print axioms Error.explode
+--#--
+
 /-
-エラーを消すには、以下のどちらかの対応が必要です。
-
-* 停止することを手動で証明するか。
-* 停止性は保証しないと明示的にマークするか。
-
-関数の定義に `partial` とマークすると、停止性は保証しないとマークしたことになります。
+`partial` を付けると、その関数の性質を証明の中で使えなくなることと引き換えに、停止性証明をスキップすることができます。
 -/
 
--- `partial` を使うと、停止性の証明が不要になる
-partial def M (n : Nat) : Nat :=
-  if n > 100 then
-    n - 10
-  else
-    M (M (n + 11))
+-- 停止しない再帰関数だが、定義は通っている
+partial def explode (n : Nat) : Nat :=
+  1 + explode n
 
-#eval M 91
+-- 名前を定義に展開できないので、証明で使えない
+/-- info: explode -/
+#guard_msgs in --#
+#reduce explode
+
+/-
+[`unsafe`](./Unsafe.md) を使っても停止性証明をスキップできますが、`unsafe` を使用した場合は健全性を守るルールを好き放題破れるので、矛盾が導かれる可能性があります。一方で `partial` を使ったからといって健全性は破れず、矛盾は証明できないままです。
+-/
+
 
 /- ## partial が使えないケース
 
