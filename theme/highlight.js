@@ -1107,13 +1107,12 @@ var hljs=function(){"use strict";function e(n){Object.freeze(n)
       $pattern: /#?\w+/,
       keyword:
         'theorem|10 def class structure instance set_option ' +
-        'example inductive coinductive ' +
-        'axiom constant ' +
+        'example inductive coinductive axiom ' +
         'partial unsafe private protected ' +
         'if then else ' +
         'universe variable include ' +
         'import open export prelude renaming hiding ' +
-        'calc match with do by let extends ' +
+        'calc match with do by let extends decreasing_by ' +
         'for while in unless try catch finally mutual mut return continue break where rec ' +
         'syntax macro_rules macro deriving opaque ' +
         'fun elab ' +
@@ -1124,19 +1123,19 @@ var hljs=function(){"use strict";function e(n){Object.freeze(n)
       built_in:
         'Type Prop|10 Sort rw|10 rewrite rwa erw subst substs ' +
         'simp dsimp simpa finish using generalizing ' +
-        'unfold unfold_projs unfold_coes ' +
-        'delta cc ac_rfl simp_arith simp_all ' +
+        'unfold unfold_projs ' +
+        'delta ac_rfl simp_arith simp_all ' +
         'existsi|10 cases rcases intro intros by_cases ' +
-        'refl rfl funext case focus propext exact ' +
-        'refine apply eapply fapply apply_with apply_instance ' +
+        'rfl funext case focus propext exact ' +
+        'refine apply eapply fapply ' +
         'induction rename assumption revert generalize specialize clear ' +
         'contradiction by_contradiction by_contra trivial exfalso ' +
         'symm trans constructor ' +
         'left right split injection ' +
         'repeat skip swap all_goals any_goals done ' +
-        'fail_if_success success_if_fail guard_target guard_hyp ' +
+        'fail_if_success guard_target guard_hyp ' +
         'have replace at suffices show from ' +
-        'congr congr_n congr_arg norm_num ring omega ' +
+        'congr congr_arg norm_num ring omega ' +
         'exists ext fail native_decide decide change obtain ' +
         'fun_induction fun_cases grind vcgen ',
       literal:

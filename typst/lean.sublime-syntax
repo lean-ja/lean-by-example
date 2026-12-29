@@ -9,7 +9,7 @@ contexts:
   main:
     - include: comments
     - include: markdownInlineCode
-    - match: '\b(?<!\.)(inductive|coinductive|structure|theorem|axiom|axioms|abbreviation|lemma|definition|def|instance|class)\b\s+(\{[^}]*\})?'
+    - match: '\b(?<!\.)(inductive|coinductive|structure|theorem|axiom|lemma|def|instance|class)\b\s+(\{[^}]*\})?'
       captures:
         1: keyword.other.definitioncommand.lean
       push:
@@ -29,13 +29,13 @@ contexts:
       scope: keyword.control.definition.modifier.lean
     - match: \b(sorry)\b
       scope: invalid.illegal.lean
-    - match: '#print\s+(def|definition|inductive|instance|structure|axiom|axioms|class)\b'
+    - match: '#print\s+(axioms|raw)\b'
       scope: keyword.other.command.lean
-    - match: '#(print|eval|reduce|check|help|find|where|guard|guard_msgs|explode|check_failure|html)\b'
+    - match: '#(print|eval|reduce|check|help|find|where|guard|guard_msgs|explode|check_failure|html|instances)\b'
       scope: keyword.other.command.lean
-    - match: \b(?<!\.)(import|export|prelude|theory|definition|def|abbreviation|instance|renaming|hiding|exposing|parameter|parameters|begin|lemma|variable|variables|theorem|example|open|axiom|inductive|coinductive|with|structure|universe|universes|alias|precedence|reserve|postfix|prefix|infix|infixl|infixr|notation|end|using|namespace|section|local|set_option|extends|include|omit|class|classes|instances|raw|run_cmd|restate_axiom)(?!\.)\b
+    - match: \b(?<!\.)(import|export|prelude|open|renaming|hiding|namespace|section|end|local|set_option|include|omit|run_cmd|universe|variable|variables|alias|lemma|theorem|example|axiom|def|abbrev|instance|inductive|coinductive|structure|class|extends|initialize|builtin_initialize|syntax|macro_rules|macro|deriving|infix|infixl|infixr|postfix|prefix|notation)(?!\.)\b
       scope: keyword.other.lean
-    - match: \b(?<!\.)(theorem|show|have|from|suffices|nomatch|def|class|structure|instance|set_option|initialize|builtin_initialize|example|inductive|coinductive|axiom|universe|universes|variable|variables|import|open|export|prelude|renaming|hiding|exposing|do|by|let|extends|mutual|mut|where|rec|syntax|macro_rules|macro|deriving|fun|section|namespace|end|infix|infixl|infixr|postfix|prefix|notation|abbrev|if|then|else|calc|match|with|for|in|unless|try|catch|finally|return|continue|break|while)(?!\.)\b
+    - match: \b(?<!\.)(show|have|from|suffices|nomatch|do|by|let|mutual|mut|where|rec|decreasing_by|fun|if|then|else|calc|match|with|using|for|in|unless|try|catch|finally|return|continue|break|while|raw(?=⟦))(?!\.)\b
       scope: keyword.other.lean
     - match: «
       push:
