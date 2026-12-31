@@ -15,7 +15,9 @@ import Batteries.Data.Float --#
 
 /- ## 内部実装
 
-`Float` は [IEEE 754](https://ja.wikipedia.org/wiki/IEEE_754) の倍精度形式（binary64）に対応します。有限の値は、符号 `s ∈ {0, 1}`、仮数（significand） `c : ℕ`、指数 `q : ℤ` を用いて `(-1)ˢ × c × 2 ^ q` と表せます。正負の無限大と `NaN` はこの式では表せません。
+`Float` は、[IEEE 754](https://ja.wikipedia.org/wiki/IEEE_754) に従い内部的には符号 `s ∈ {0, 1}` と仮数(significand) `c : ℕ` と指数 `q : ℤ` の三つ組で表されています。
+(ただし無限大と `NaN` は除きます)
+これは `(-1)ˢ × c × 2 ^ q` として解釈されます。
 -/
 
 -- `64 = 1 * 2⁶` なので、仮数部は 1 で指数は 6 になる
