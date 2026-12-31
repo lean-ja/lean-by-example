@@ -1,6 +1,6 @@
 /- # partial_fixpoint
 
-`partial_fixpoint` は、[`partial`](#{root}/Modifier/Partial.md) と同様に「すべての入力に対して必ずしも停止しないような関数」を定義することを可能にしますが、`partial` とは異なり定義した関数を証明に使うことが可能です。
+`partial_fixpoint` は、[`partial`](#{root}/Modifier/Partial.md) と同様に健全性を保ったまま「すべての入力に対して必ずしも停止しないような再帰関数」を定義することを可能にしますが、`partial` とは異なり定義した関数の性質を証明することが可能です。
 -/
 
 variable {α : Type}

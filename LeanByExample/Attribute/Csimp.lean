@@ -1,4 +1,5 @@
 /- # csimp
+
 `[csimp]` 属性は、コンパイラに単純化を指示します。
 
 `A = B` という形の定理に付与することでコンパイラに `A` の計算を `B` の計算に置き換えさせることができます。非効率な関数を効率的な実装に置き換えるために使用されます。
@@ -6,20 +7,21 @@
 import LeanByExample.Lib.InSecond --#
 
 /-- フィボナッチ数列の非効率な実装 -/
-def fibonacci : Nat → Nat
+def fibonacci (n : Nat) : Nat :=
+  match n with
   | 0 => 0
   | 1 => 1
-  | n + 2 => fibonacci n + fibonacci (n+1)
+  | n + 2 => fibonacci n + fibonacci (n + 1)
 
--- `#eval fibonacci 32` は１秒以上かかる
+-- １秒以上かかる
 --#--
 /--
 error: It took more than one second for the command to run.
 -/
 #guard_msgs (error) in
-  #in_second #eval fibonacci 32
+  #in_second #eval fibonacci 35
 --#--
-#eval fibonacci 32
+#eval fibonacci 35
 
 /-- フィボナッチ数列のより高速な実装 -/
 def fib (n : Nat) : Nat :=
@@ -40,17 +42,15 @@ theorem fib_add (n : Nat) : fib (n + 2) = fib n + fib (n + 1) := by rfl
 @[csimp]
 theorem fib_eq_fibonacci : fibonacci = fib := by
   ext n
-  induction n using fibonacci.induct
+  fun_induction fibonacci n
   case case1 => rfl
   case case2 => rfl
   case case3 n ih1 ih2 =>
-    rw [fib_add, fibonacci]
+    rw [fib_add]
     simp [ih1, ih2]
 
--- `fibonacci` の計算が１秒以内に終わるようになった
-#in_second #eval fibonacci 132 --#
-#eval fibonacci 32
-#eval fibonacci 132
+-- 同じ入力で置き換え前と実行時間を比較する
+#time #eval fibonacci 35
 
 /- ## 注意: `[csimp]` 属性による公理の隠蔽
 
@@ -63,8 +63,12 @@ def two := 2
 /-- 何かの公理 -/
 axiom my_axiom : False
 
-@[csimp] theorem one_eq_two : one = two := by
+@[csimp]
+theorem one_eq_two : one = two := by
   exact my_axiom.elim
+
+-- native_decide を使うのに必要
+set_option trustEvalAsAxioms true in
 
 theorem false_theorem : 1 = 2 := by
   rw [show 1 = one from rfl]

@@ -21,9 +21,9 @@ info: structure Char : Type
 number of parameters: 0
 fields:
   Char.val : UInt32
-  Char.valid : self.val.isValidChar
+  Char.isValidChar_val : self.val.IsValidChar
 constructor:
-  Char.mk (val : UInt32) (valid : val.isValidChar) : Char
+  Char.mk (val : UInt32) (isValidChar_val : val.IsValidChar) : Char
 -/
 #guard_msgs in #print Char
 --#--
@@ -34,7 +34,7 @@ structure Char where
   val : UInt32
 
   /-- `val` が正しく Unicode の code point であること -/
-  valid : val.isValidChar
+  isValidChar_val : val.IsValidChar
 
 end Hidden --#
 /- したがって `Char.val` 関数により **符号位置(code point)** を取得することができます。-/

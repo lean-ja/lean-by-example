@@ -2,74 +2,111 @@
 
 `partial` は、Lean による再帰関数の停止性チェックを「停止性を証明することなく」抑制するための修飾子です。おそらく部分関数(partial function)に名前の由来があります。部分関数とは、ある入力に対しては停止しないような関数のことです。
 
-Lean では再帰関数も再帰的でない関数と同様に定義できますが、扱いは異なります。再帰的な関数 `f` を定義すると、Lean は `f` がすべての入力に対して必ず有限回の再帰で停止することを証明しようとします。自動的な証明が失敗すると、エラーになってしまいます。（そもそもなぜ部分関数が許可されないのかについては[部分関数を禁止するのはなぜか？](#{root}/Modifier/DecreasingBy.md#PartialNotAllowed)を参照のこと。）
+Lean では再帰関数も再帰的でない関数と同様に定義できますが、扱いは異なります。再帰的な関数 `f` を定義すると、Lean は `f` がすべての入力に対して必ず有限回の再帰で停止することを証明しようとします。自動的な証明が失敗すると、エラーになってしまいます。[^termination]
 -/
-namespace WithoutPartial --#
 
--- 何も指定しないと、停止することが Lean にはわからないのでエラーになる
-/--
-error: fail to show termination for
-  WithoutPartial.M
--/
-#guard_msgs (substring := true) in --#
-/-- McCarthy の 91 関数 -/
-def M (n : Nat) : Nat :=
-  if n > 100 then
-    n - 10
-  else
-    M (M (n + 11))
+-- 停止しない再帰関数なのでエラーになる
+#guard_msgs (drop error) in --#
+def Error.explode (n : Nat) : Nat :=
+  1 + explode n
 
-end WithoutPartial --#
+--#--
+/-- info: 'Error.explode' depends on axioms: [sorryAx] -/
+#guard_msgs in --#
+#print axioms Error.explode
+--#--
+
 /-
-エラーを消すには、以下のどちらかの対応が必要です。
-
-* 停止することを手動で証明するか。
-* 停止性は保証しないと明示的にマークするか。
-
-関数の定義に `partial` とマークすると、停止性は保証しないとマークしたことになります。
+`partial` を付けると、停止性証明をスキップして定義を通すことができます。
 -/
 
+-- 停止しない再帰関数だが、定義は通っている
+partial def Partial.explode (n : Nat) : Nat :=
+  1 + explode n
 
--- `partial` を使うと、停止性の証明が不要になる
-partial def M (n : Nat) : Nat :=
-  if n > 100 then
-    n - 10
-  else
-    M (M (n + 11))
+/-
+ただし `partial` を使用すると、代償としてその関数について何かを証明することはできなくなります。
+-/
 
-#eval M 91
+/-- partial が付けられていない再帰関数 -/
+def Total.sum (n : Nat) : Nat :=
+  match n with
+  | 0 => 0
+  | n + 1 => (n + 1) + sum n
 
-/- ## partial が使えないケース
+example : Total.sum 4 = 10 := by rfl
+
+/-- partial が付けられている再帰関数 -/
+partial def Partial.sum (n : Nat) : Nat :=
+  match n with
+  | 0 => 0
+  | n + 1 => (n + 1) + sum n
+
+set_option warn.sorry false in --#
+example : Partial.sum 4 = 10 := by
+  -- 証明ができなくなっている
+  fail_if_success rfl
+  sorry
+
+/- ## partial はいつ使えるのか
 
 どんな再帰関数 `f : A → B` でも `partial` を使えば定義を通せるようになるわけではありません。
 関数型 `A → B` が空でないことがそもそも保証されていない場合、`f : A → B` の存在を認めただけで矛盾が起きるので `partial` は使えません。
-逆に言うと、`partial` を使用しても `False` を示すことはできません。
-
-`False` を導いてしまいかねない定義を通すには、[`unsafe`](./Unsafe.md) を使用すると良いでしょう。
 -/
 
 variable {α : Type} in
 
--- エラーになってしまう
---#--
 /--
 error: failed to compile 'partial' definition `findSome`, could not prove that the type
   {α : Type} → (Nat → Option α) → Nat → α
 is nonempty.
-
-This process uses multiple strategies:
-- It looks for a parameter that matches the return type.
-- It tries synthesizing 'Inhabited' and 'Nonempty' instances for the return type, while making every parameter into a local 'Inhabited' instance.
-- It tries unfolding the return type.
-
-If the return type is defined using the 'structure' or 'inductive' command, you can try adding a 'deriving Nonempty' clause to it.
 -/
-#guard_msgs (error) in
---#--
+#guard_msgs (substring := true) in --#
 partial def findSome (as : Nat → Option α) (start : Nat) : α :=
   match as start with
   | some x => x
   | none => findSome as (start + 1)
+
+/-
+## unsafe との比較
+
+[`unsafe`](./Unsafe.md) を使っても停止性証明をスキップできます。しかし `unsafe` を使用した場合は健全性 [^soundness] を守るルールを好き放題破れるので、矛盾が導かれる可能性があります。
+-/
+
+/-- 矛盾をはらんだ再帰等式を持つ再帰関数 -/
+unsafe def Unsafe.explode (n : Nat) : Nat :=
+  1 + explode n
+
+open Unsafe in
+
+/-- 矛盾 -/
+unsafe example : False := by
+  have h : explode = fun n => 1 + explode n := rfl
+  have : ∃ m : Nat, m = 1 + m :=
+    ⟨explode 0, congrFun h 0⟩
+  grind
+
+/-
+一方で `partial` を使ったからといって健全性は破れず、矛盾は証明できないままです。
+`partial` を使っても定義が認められるだけで再帰等式は認められないことが関係しています。
+-/
+
+open Partial in
+set_option warn.sorry false in --#
+
+example (n : Nat) : explode n = 1 + explode n := by
+  -- 証明できない
+  fail_if_success rfl
+  fail_if_success solve
+  | cbv
+  fail_if_success grind
+
+  -- そもそも定義に展開できない
+  fail_if_success unfold explode
+
+  sorry
+
+
 
 /- ## 舞台裏
 
@@ -106,9 +143,9 @@ fun x => Nat.brecOn x factorial._f
 #print factorial
 
 /-
-ある関数・定数が `partial` な関数に依存しているかチェックしたい場合は、`#print opaque` コマンドを使用することでできます。
+ある関数・定数が `partial` な関数に依存しているかチェックしたい場合は、`#print opaques` コマンドを使用することでできます。
 
-{{#include ./Partial/PrintOpaque.md}}
+{{#include ./Partial/PrintOpaques.md}}
 -/
 
 /- ## 例外的な挙動
@@ -121,3 +158,8 @@ partial def square (x : Int) := x * x
 /-- info: Int.ofNat 1024 -/
 #guard_msgs in --#
 #reduce square 32
+
+/-
+[^termination]: そもそもなぜ停止性を証明しようとするのかについては[停止性を気にするのはなぜか？](#{root}/Modifier/DecreasingBy.md#termination)を参照のこと。
+[^soundness]: 健全性とは、矛盾を証明できないという論理体系の性質を指します。
+-/
