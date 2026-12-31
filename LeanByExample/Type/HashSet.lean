@@ -86,23 +86,32 @@ def findSumZeroPair (l : List Int) : Bool := Id.run do
 /- ### 文字列の部分文字列を重複を除いて全列挙する
 
 文字列 `s := c₀c₁..cₙ` に対して、`s` に含まれる連続する文字列 `cₖcₖ₊₁..cₗ` を「`s` の部分文字列」といいます。
+-/
 
+/-- 部分文字列を取得する -/
+def String.substr (s : String) (i j : Nat) : String :=
+  (s.drop i)
+    |>.take (j - i)
+    |>.copy
+
+#guard String.substr "abcde" 1 4 = "bcd"
+#guard String.substr "あいうえお" 1 4 = "いうえ"
+
+/-
 与えられた `s : String` に対して、`s` のすべての部分文字列を求める関数を考えます。このとき、部分文字列をどう数えるかの流儀が少なくとも２通り考えられます。
 
 * `s` から切り出す位置が異なっていても、文字列として同じならば部分文字列としても同じ
 * `s` から切り出す位置が異なっていれば、部分文字列として異なる
 
-前者の解釈を採用したとするなら、その関数の型は `String → HashSet String` であるべきです。そうすれば型からより多くの情報が得られるほか、重複を除くための処理が簡潔になるからです。
+前者の解釈を採用して、部分文字列を全列挙する関数の定義を与えましょう。
 -/
-
-open String Pos in
 
 /-- ある文字列の部分文字列を重複を除いて全列挙する -/
 def allSubstrings (s : String) : HashSet String := Id.run do
   let mut result : HashSet String := {}
   for j in [1 : s.length + 1] do
     for i in [0 : j] do
-      let sub := Raw.extract s ⟨i⟩ ⟨j⟩
+      let sub := s.substr i j
       result := result.insert sub
   return result.insert ""
 
