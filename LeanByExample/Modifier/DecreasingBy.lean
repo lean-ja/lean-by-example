@@ -47,42 +47,23 @@ def Nat.toListNat (n : Nat) : List Nat :=
     Nat.toListNat (n / 10) ++ [(n % 10)]
 
 end Have --#
-/- ## 部分関数を禁止するのはなぜか？ { #PartialNotAllowed }
+/- ## 停止性を気にするのはなぜか？ { #termination }
 
-そもそもなぜ Lean では関数の停止性を示す必要があるのでしょうか？それは、Lean の論理体系の健全性を保つためです。[^recursive]
+そもそもなぜ Lean では関数の停止性を示す必要があるのでしょうか？それは、Lean の論理体系の健全性を保つためです。
 
-[カリー・ハワード同型対応](#{root}/Type/Prop.md#CH)によれば「帰納法は再帰」なので、停止しない再帰を許すことは直接的に「終了しない帰納法」を許すことに繋がり、矛盾をもたらすことになってしまいます。
+[カリー・ハワード同型対応](#{root}/Type/Prop.md#CH)によれば矛盾は空の型 `Empty` に対応します。
+無制限にすべての再帰を許すと、`Empty` の項を作れてしまい、矛盾が導かれます。
+Lean がある種の停止しない再帰関数の定義を受け入れないのは、この手の矛盾を避けるためです。
 -/
 
-set_option linter.defProp false in --#
--- unsafe を使うと終わらない帰納法が使えるので、何でも証明できる
-unsafe def loop_thm (P : Prop) : P :=
-  loop_thm P
-
-unsafe example : False := loop_thm False
-
-/-
-定理ではなくて通常の関数の場合も、停止しない関数を野放図に許すと矛盾を導くことができます。例として、以下の「`Option` 値の点列から `some` であるようなものを探す関数」を考えてみましょう。この関数は引数の点列の `f` がいつか `some` になる保証がないので、無限に計算が終わらない可能性があります。
--/
-variable {α : Type}
-
-/-- 点列 `f : Nat → Option α` が `some` を返すような最初の `f n` を返す -/
-unsafe def search (f : Nat → Option α) (start : Nat) : α :=
-  match f start with
-  | .some x => x
-  | .none => search f (start + 1)
-
-/- ここで問題なのは、この関数 `search` を使うと任意の型の項が構成できてしまうということです。-/
-
--- `α` は任意なので、どんな型の項でも作れることになる
-unsafe def anything : α := search (fun _ => none) 0
-
-/- したがって特に `Empty` 型の項を作ることもできて、[カリー・ハワード同型対応](#{root}/Type/Prop.md#CH)により「型の項を作る」ことは「命題を証明する」ことに対応するので、矛盾が導かれたことになってしまいます。 -/
+-- unsafe を使うと無制限に再帰が使えて、何でも証明できる
+unsafe def loop : Empty := loop
 
 unsafe example : False := by
-  have _ : Empty := anything
-  contradiction
+  let _e : Empty := loop
+  grind
 
 /-
-[^recursive]: ここで紹介している例は Joachim Breitner さんによる [Recursive definitions in Lean](https://lean-lang.org/blog/2024-1-11-recursive-definitions-in-lean/) というブログ記事から引用しています。
+ただし、「無制限に全ての再帰を受け入れると矛盾する」のであって、「停止しない再帰関数はすべて矛盾を導く」のではありません。
+これについて詳しくは [`partial`](./Partial.md) や [`partial_fixpoint`](./PartialFixpoint.md) のページを参照してください。
 -/
