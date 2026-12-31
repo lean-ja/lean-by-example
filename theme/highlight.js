@@ -1112,7 +1112,8 @@ var hljs=function(){"use strict";function e(n){Object.freeze(n)
         'if then else ' +
         'universe variable include ' +
         'import open export prelude renaming hiding ' +
-        'calc match with do by let extends decreasing_by ' +
+        'calc match with do by let extends ' +
+        'partial_fixpoint termination_by decreasing_by ' +
         'for while in unless try catch finally mutual mut return continue break where rec ' +
         'syntax macro_rules macro deriving opaque ' +
         'fun elab ' +

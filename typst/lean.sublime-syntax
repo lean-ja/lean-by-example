@@ -35,7 +35,7 @@ contexts:
       scope: keyword.other.command.lean
     - match: \b(?<!\.)(import|export|prelude|open|renaming|hiding|namespace|section|end|local|set_option|include|omit|run_cmd|universe|variable|variables|alias|lemma|theorem|example|axiom|def|abbrev|instance|inductive|coinductive|structure|class|extends|initialize|builtin_initialize|syntax|macro_rules|macro|deriving|infix|infixl|infixr|postfix|prefix|notation)(?!\.)\b
       scope: keyword.other.lean
-    - match: \b(?<!\.)(show|have|from|suffices|nomatch|do|by|let|mutual|mut|where|rec|decreasing_by|fun|if|then|else|calc|match|with|using|for|in|unless|try|catch|finally|return|continue|break|while|raw(?=⟦))(?!\.)\b
+    - match: \b(?<!\.)(show|have|from|suffices|nomatch|do|by|let|mutual|mut|where|rec|partial_fixpoint|termination_by|decreasing_by|fun|if|then|else|calc|match|with|using|for|in|unless|try|catch|finally|return|continue|break|while|raw(?=⟦))(?!\.)\b
       scope: keyword.other.lean
     - match: «
       push:
