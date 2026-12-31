@@ -79,7 +79,7 @@
   - [local: 有効範囲をセクションで限定](./Modifier/Local.md)
   - [noncomputable: 計算不能にする](./Modifier/Noncomputable.md)
   - [partial_fixpoint: 停止性チェックを抑制しつつ、証明には使えるようにする](./Modifier/PartialFixpoint.md)
-  - [partial: 停止性チェックを抑制する](./Modifier/Partial.md)
+  - [partial: 証明を諦める代わりに停止しない再帰関数を許容する](./Modifier/Partial.md)
   - [private: 定義を不可視にする](./Modifier/Private.md)
   - [protected: 名前空間名の省略を防ぐ](./Modifier/Protected.md)
   - [scoped: 有効範囲を名前空間で限定](./Modifier/Scoped.md)
