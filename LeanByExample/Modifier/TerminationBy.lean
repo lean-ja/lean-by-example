@@ -146,7 +146,6 @@ example : String.padLeftWF "42" '0' 5 = "00042" := by
   -- `decide` でも示せない
   fail_if_success decide
 
-  -- 生成された等式定理を使って簡約できるため、`cbv` では示せる
   cbv
 
 /- もしも整礎再帰を回避して同じことができるのであれば、回避すると良いでしょう。 -/
