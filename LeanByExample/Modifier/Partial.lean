@@ -70,7 +70,7 @@ partial def findSome (as : Nat → Option α) (start : Nat) : α :=
 /-
 ## unsafe との比較
 
-[`unsafe`](./Unsafe.md) を使っても停止性証明をスキップできます。しかし `unsafe` を使用した場合は健全性を守るルールを好き放題破れるので、矛盾が導かれる可能性があります。
+[`unsafe`](./Unsafe.md) を使っても停止性証明をスキップできます。しかし `unsafe` を使用した場合は健全性 [^soundness] を守るルールを好き放題破れるので、矛盾が導かれる可能性があります。
 -/
 
 /-- 矛盾をはらんだ再帰等式を持つ再帰関数 -/
@@ -161,4 +161,5 @@ partial def square (x : Int) := x * x
 
 /-
 [^termination]: そもそもなぜ停止性を証明しようとするのかについては[停止性を気にするのはなぜか？](#{root}/Modifier/DecreasingBy.md#termination)を参照のこと。
+[^soundness]: 健全性とは、矛盾を証明できないという論理体系の性質を指します。
 -/
