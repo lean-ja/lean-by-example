@@ -13,9 +13,18 @@ import Batteries.Data.Float --#
 
 #eval (-42.0 : Float)
 
+/-
+ただし `Float` には正負の無限大と `NaN` が含まれます。
+-/
+
+-- 正の無限大
+#check (Float.inf : Float)
+
+#check (Float.nan : Float)
+
 /- ## 内部実装
 
-浮動小数点数は、[IEEE 754](https://ja.wikipedia.org/wiki/IEEE_754) に従い内部的には符号 `s ∈ {0, 1}` と仮数(significand) `c : ℕ` と指数 `q : ℤ` の三つ組で表されています。これは `(-1)ˢ × c × 2 ^ q` として解釈されます。
+`Float` は、[IEEE 754](https://ja.wikipedia.org/wiki/IEEE_754) に従い内部的には符号 `s ∈ {0, 1}` と仮数(significand) `c : ℕ` と指数 `q : ℤ` の三つ組で表されています。これは `(-1)ˢ × c × 2 ^ q` として解釈されます。ただし、正負の無限大と `NaN` は例外です。
 -/
 
 -- `64 = 1 * 2⁶` なので、仮数部は 1 で指数は 6 になる
