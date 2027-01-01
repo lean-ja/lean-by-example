@@ -1,6 +1,6 @@
 /-
 # native_decide
-`native_decide` は、式を評価したときに判ることを示すことができます。
+`native_decide` は、式を実行したときに判ることを示すことができます。
 
 たとえば、Lean では再帰関数 `f` を定義したらそれが停止することの証明を求められますが、それを [`sorry`](#{root}/Tactic/Sorry.md) で回避したとしましょう。このとき `f` の具体的な値を評価することは `#eval!` を使えば可能ですが、その値をとることを [`rfl`](#{root}/Tactic/Rfl.md) で証明することはできなくなります。
 
@@ -14,35 +14,43 @@ def gcd (m n : Nat) : Nat :=
     n
   else
     gcd (n % m) m
-
-  -- 停止性を証明しない
-  decreasing_by sorry
+-- 停止性を証明しない
+decreasing_by sorry
 
 -- 値を評価することはできる
 #eval! gcd 42998431 120019
 
--- `rfl` では証明できない
--- これは停止性を証明していないため
-#check_failure (by rfl : gcd 42998431 120019 = 1)
+set_option trustEvalAsAxioms true in
 
--- `native_decide` ならば証明できる
-#check (by native_decide : gcd 42998431 120019 = 1)
+example : gcd 42998431 120019 = 1 := by
+  -- `rfl` では証明できない
+  -- これは停止性を証明していないため
+  fail_if_success rfl
+
+  -- native_decide なら証明できる
+  native_decide
 
 /- 補足すると、`native_decide` を使用するときにはコンパイラを信頼することになります。具体的には（定理ごとに個別の）追加の公理が使用されます。-/
 
-theorem native_thm : Nat.gcd 42998431 120019 = 1 := by native_decide
+set_option trustEvalAsAxioms true in
+
+theorem native_thm : Nat.gcd 42998431 120019 = 1 := by
+  native_decide
 
 /-- info: 'native_thm' depends on axioms: [native_thm._native.native_decide.ax_1_1] -/
 #guard_msgs in --#
 #print axioms native_thm
 
 /- ## 注意
-`native_decide` を使うことは安全ではなく、`native_decide` を使うと簡単に `False` を示す（つまり矛盾を導く）ことができてしまいます。つまり、`native_decide` を使った証明は正式な証明ではありません。しかし、`native_decide` を使用した不正な証明は [`#print axioms`](#{root}/Diagnostic/Print.md#PrintAxioms) コマンドを確認することで見破ることができます。 -/
+`native_decide` を使うことは安全ではなく、`native_decide` を使うと簡単に `False` を示す（つまり矛盾を導く）ことができてしまいます。つまり、`native_decide` を使った証明は正式な証明ではありません。
+-/
 
 def one := 1
 
 -- 間違った実装をわざと提供する
 @[implemented_by one] def zero := 0
+
+set_option trustEvalAsAxioms true in
 
 theorem zero_ne_eq_one : False := by
   have : zero ≠ one := by decide
