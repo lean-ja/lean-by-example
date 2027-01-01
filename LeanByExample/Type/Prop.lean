@@ -19,7 +19,7 @@ Lean では、各命題 `P : Prop` は再び型になっています。これは
 -- `1 + 1 = 2` という型を持つ項を、`rfl` で構成できる
 #check (rfl : 1 + 1 = 2)
 
-set_option linter.defProp false in -- #
+set_option linter.defProp false in --#
 -- 項に名前を付けた
 def one_and_one_eq_two : 1 + 1 = 2 := rfl
 
@@ -139,7 +139,7 @@ theorem my_proof_irrel (P : Prop) (h1 h2 : P) : h1 = h2 := rfl
 -/
 
 /-- info: 'proof_irrel' does not depend on any axioms -/
-#guard_msgs in -- #
+#guard_msgs in --#
 #print axioms proof_irrel
 
 /-
@@ -154,7 +154,7 @@ theorem my_proof_irrel (P : Prop) (h1 h2 : P) : h1 = h2 := rfl
 theorem foo : ∃ x : Int, x ^ 2 = 1 := by exists 1
 theorem bar : ∃ x : Int, x ^ 2 = 1 := by exists -1
 
-set_option linter.defProp false in -- #
+set_option linter.defProp false in --#
 def Ok.extract (h : ∃ x : Int, x ^ 2 = 1) : True := by
   -- 仮定にある証明項 `h` を分解して
   -- x を取り出すことができる
@@ -173,7 +173,7 @@ Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Pr
 h : ∃ x, x ^ 2 = 1
 ⊢ Int
 -/
-#guard_msgs (whitespace := lax) in -- #
+#guard_msgs (whitespace := lax) in --#
 def Bad.extract (h : ∃ x : Int, x ^ 2 = 1) : Int := by
   -- 仮定で存在が主張されている `x` を取得して、
   -- 返り値として返すために返り値の型を `Int` に変更するとエラーになる
@@ -222,15 +222,15 @@ def castFunc {α β : Type} (p : Type → Type) (h : α = β) : p α → p β :=
 /-
 `h : α = β` は、`α = β` つまり `Eq α β` の項ですが、`Eq` は以下のように定義されている帰納型であり、コンストラクタの引数がインデックスです。したがって、まさに上記の条件を満たしていることになります。
 -/
-namespace Hidden -- #
+namespace Hidden --#
 
 universe u
 
 inductive Eq {α : Sort u} : α → α → Prop where
   | refl (a : α) : Eq a a
 
-end Hidden -- #
--- #--
+end Hidden --#
+--#--
 /--
 info: inductive Eq.{u_1} : {α : Sort u_1} → α → α → Prop
 number of parameters: 2
@@ -239,7 +239,7 @@ Eq.refl : ∀ {α : Sort u_1} (a : α), a = a
 -/
 #guard_msgs in
 #print Eq
--- #--
+--#--
 
 /-
 ## 非可述性 { #Impredicativity }
