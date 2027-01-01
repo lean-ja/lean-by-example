@@ -3,10 +3,8 @@
 `plausible` は、証明しようとしているゴールが間違っていないかランダムに例を生成してチェックし、反例を見つけるとエラーで警告するタクティクです。 -/
 import Plausible
 
-section --#
-
-variable (a b : Nat)
-set_option warn.sorry false --#
+variable (a b : Nat) in
+set_option warn.sorry false in --#
 
 /-- error: Found a counter-example! -/
 #guard_msgs (error) in --#
@@ -14,9 +12,18 @@ example (h : 0 ≤ a + b) : 1 ≤ a := by
   plausible (config := { quiet := true })
   sorry
 
-end --#
 /-
-100 個のテストケースでテストして反例が見つからなかった場合、ギブアップして [`sorry`](./Sorry.md) と同様にはたらきます。
+反例が見つからなかった場合は、その旨が表示されます。この場合は [`sorry`](./Sorry.md) と同様にゴールが埋められます。
+-/
+set_option warn.sorry false in --#
+
+/-- info: Unable to find a counter-example -/
+#guard_msgs (info) in --#
+example (a : Nat) : a = a := by
+  plausible
+
+/-
+前提を満たす入力を生成できずにテストを断念することもあり、その場合は以下のように警告が出ます。この場合も [`sorry`](./Sorry.md) と同様にゴールを埋めます。
 -/
 set_option warn.sorry false in --#
 
@@ -32,7 +39,7 @@ example (a : Nat) : a ≠ a → a ≤ 1 := by
 
 ### numInst
 
-`numInst` を設定すると、ギブアップするまでに行うテストの回数を指定することができます。
+`numInst` を設定すると、テストケース数（既定値は 100）を指定することができます。
 -/
 set_option warn.sorry false in --#
 
