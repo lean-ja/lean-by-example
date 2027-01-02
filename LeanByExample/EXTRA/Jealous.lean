@@ -282,10 +282,22 @@ def constructPath (parent : HashMap α α) (t : α) : List α := Id.run do
 
   path
 
-/-- 幅優先探索によって、ノード `s` からノード `t` への最短パスを求める -/
+/-- 幅優先探索によって、ノード `s` からノード `t` への最短パスを求める。
+到達できない場合は空リストを返す -/
 def Graph.findShortestPath [Graph α] (s t : α) : List α :=
   let parent := Graph.bfs s t
-  constructPath parent t
+  if s == t || parent.contains t then constructPath parent t else []
+
+section --#
+local instance : Graph Nat where --#
+  neighbors := fun --#
+    | 0 => [1] --#
+    | _ => [] --#
+
+#guard Graph.findShortestPath 0 2 == ([] : List Nat) --#
+#guard Graph.findShortestPath 0 0 == [0] --#
+#guard Graph.findShortestPath 0 1 == [0, 1] --#
+end --#
 
 /-
 ## 探索の実行
